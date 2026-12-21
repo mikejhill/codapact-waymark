@@ -1,0 +1,67 @@
+version: 1
+source:
+  type: openapi
+  path: openapi.json
+  upstream: https://raw.githubusercontent.com/mikejhill/waymark/main/docs/openapi.json   # codapact sync / sync --check
+  patch:
+    # The document names only a path, because every server has its own address. A placeholder
+    # host makes `auth login` ask for it, and lets --dry-run work without one.
+    - {op: test, path: /servers/0/url, value: /api/v1}
+    - {op: replace, path: /servers/0/url, value: "https://your-domain.example/api/v1"}
+shape:
+  - group: {by: tag}
+  - paginate: {operations: ["list*"], style: cursor, param: cursor, next: next_cursor, items: items}
+cli:
+  env_prefix: WAYMARK   # WAYMARK_TOKEN, WAYMARK_BASE_URL, ...
+  auth:
+    token:
+      docs: >-
+        In Waymark, open Settings > Integrations and make a token. Choose Read Only unless
+        you want to change tasks. It is shown once.
+      check: getUser   # doctor's signed-in call
+      labels: {secret: Token}
+  skill:   # agent skill shipped in the package: codapact-waymark skill install --dir DIR
+    api_name: Waymark
+    description: >-
+      Read and change Waymark tasks, projects, sections, labels, and comments through the
+      `codapact-waymark` CLI. Use when the user asks what is due or planned in Waymark, or
+      wants to add, find, schedule, complete, or organize their tasks there.
+readme:
+  name: Waymark
+  docs: https://github.com/mikejhill/waymark/blob/main/docs/api.md
+  repository: mikejhill/codapact-waymark
+  examples:
+    - "tasks add --line 'Pay rent every 1st #Home @bills p1'"
+    - "tasks list --query 'today | overdue' --pick title,due"
+    - "tasks list --all -o jsonl"
+    - "tasks edit TASK_ID --due 'friday 9am' --clear-deadline"
+    - "tasks complete TASK_ID"
+    - "--read-only projects list -o table"
+  sections:
+    - title: Your server
+      body: |
+        Waymark runs on your own server, so say where. `auth login` asks for the address and
+        saves it with the token; without a saved login, set it yourself:
+
+        ```console
+        WAYMARK_BASE_URL=https://tasks.example.com/api/v1
+        WAYMARK_TOKEN=...
+        ```
+
+        The address ends in `/api/v1`. For a server on your own computer or a private
+        network address, also set `WAYMARK_ALLOW_PRIVATE=1`.
+
+        A server that made its own certificate is trusted once your computer trusts it, as
+        [HTTPS](https://github.com/mikejhill/waymark/blob/main/docs/https.md) in Waymark's
+        documentation describes, or for this tool alone with `SSL_CERT_FILE` naming a copy
+        of the server's `tls/waymark.crt`.
+e2e:
+  # Live tier: CI runs it against a throwaway Waymark server (see .github/workflows/ci.yml).
+  scenarios:
+    - {name: signed-in user, run: [-o, json, user, get], auth: required, expect: {not_empty: [id, inbox_id]}}
+    - {name: tasks due today, run: [-o, json, tasks, list, --query, today], auth: required}
+    - {name: anonymous call is an auth error, run: [user, get], auth: none, expect: {exit: 3}}
+targets:
+  - {name: python, output: gen/python, options: {package: codapact_waymark, distribution: codapact-waymark}}
+  - {name: python-cli, output: gen/python}
+  - {name: python-readme, output: .}

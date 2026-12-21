@@ -1,0 +1,135 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: Exact revision to validate for a release
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  generated:
+    name: Generated code matches the contract
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Regenerate with the pinned Codapact
+        run: uv run codapact generate
+      - name: Fail on drift
+        run: |
+          git add -N .
+          git diff --exit-code --stat || { echo '::error::gen/ is stale. Run: uv run codapact generate'; exit 1; }
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.13', '3.14']
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          enable-cache: true
+          python-version: ${{ matrix.python }}
+      - run: uv sync --locked
+      - run: uv run pytest -q
+
+  live:
+    name: Works with a real Waymark server
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      waymark:
+        # The release openapi.json was taken from.
+        image: ghcr.io/mikejhill/waymark:1.0.1
+        env:
+          # Plain HTTP on the runner's loopback only; the server and its data end with the job.
+          WAYMARK_PLAIN_HTTP: 'true'
+        ports: ['127.0.0.1:8080:8080']
+    env:
+      WAYMARK_BASE_URL: http://127.0.0.1:8080/api/v1
+      WAYMARK_ALLOW_PRIVATE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Make an account and a token
+        run: |
+          origin=http://127.0.0.1:8080
+          curl -sS --retry 30 --retry-delay 1 --retry-all-errors -o /dev/null --fail "$origin/api/health"
+          call() {
+            curl -sS --fail-with-body -b "$RUNNER_TEMP/jar" -c "$RUNNER_TEMP/jar" -H "Origin: $origin" \
+              -H 'Content-Type: application/json' -H 'X-Waymark-Client: ci' -d "$2" "$origin$1"
+          }
+          password=$(openssl rand -hex 16)
+          call /api/setup "{\"name\":\"CI\",\"password\":\"$password\"}" > /dev/null
+          token=$(call /api/tokens '{"name":"CI","access":"write"}' | jq -er .secret)
+          echo "::add-mask::$token"
+          echo "WAYMARK_TOKEN=$token" >> "$GITHUB_ENV"
+      - name: Add, find, and complete a task
+        run: |
+          id=$(uv run codapact-waymark --query id -o raw tasks add --line 'Pay rent today p1')
+          uv run codapact-waymark tasks list --query 'today & p1' | jq -e --arg id "$id" '.items[0].id == $id'
+          uv run codapact-waymark tasks edit "$id" --clear-due | jq -e '.due == null'
+          uv run codapact-waymark tasks complete "$id" | jq -e '.completed_at != null'
+      - run: uv run pytest -q
+        env:
+          WAYMARK_E2E_LIVE: '1'
+
+  package:
+    name: Build and install the distribution
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+      - run: uv build
+      - run: uvx --from twine==6.2.0 twine check --strict dist/*.whl dist/*.tar.gz
+      - name: Installed wheel runs
+        run: |
+          uv venv /tmp/wheel
+          # Locked runtime dependencies, so a stale index mirror can't change what is tested.
+          uv export --locked --no-dev --no-emit-project --no-hashes -o /tmp/runtime.txt
+          VIRTUAL_ENV=/tmp/wheel uv pip install -r /tmp/runtime.txt dist/*.whl
+          /tmp/wheel/bin/codapact-waymark --version
+          # No credentials in CI: doctor must run and report them missing (exit 3).
+          rc=0; /tmp/wheel/bin/codapact-waymark doctor --offline >/dev/null || rc=$?
+          [ "$rc" -eq 3 ]
+          /tmp/wheel/bin/codapact-waymark tasks list --dry-run
+  passed:
+    # The one check the branch ruleset requires; it stands for every job above.
+    name: CI passed
+    if: always()
+    needs: [generated, test, live, package]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every job passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for r in $RESULTS; do [ "$r" = success ] || { echo "::error::a job ended $r"; exit 1; }; done

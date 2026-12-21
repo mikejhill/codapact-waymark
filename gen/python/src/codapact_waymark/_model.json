@@ -1,0 +1,3433 @@
+{
+  "auth_schemes": [
+    {
+      "kind": "bearer",
+      "name": "token"
+    }
+  ],
+  "docs": "Work with your tasks from scripts and other apps. Make a token in Waymark under Integrations.",
+  "model_version": 4,
+  "name": "Waymark API",
+  "operations": [
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
+          "method": "GET",
+          "params": [],
+          "path": "/user",
+          "responses": [
+            {
+              "outcome": "result",
+              "status": "200"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "idempotent": true,
+      "kind": "query",
+      "name": "get_user",
+      "namespace": [
+        "user"
+      ],
+      "params": [],
+      "read_only": true,
+      "result": {
+        "kind": "ref",
+        "name": "User"
+      },
+      "summary": "Show whose token this is",
+      "tags": [
+        "user"
+      ]
+    },
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
+          "method": "GET",
+          "params": [
+            {
+              "location": "query",
+              "param": "query",
+              "wire_name": "query"
+            },
+            {
+              "location": "query",
+              "param": "project_id",
+              "wire_name": "projectId"
+            },
+            {
+              "location": "query",
+              "param": "section_id",
+              "wire_name": "sectionId"
+            },
+            {
+              "location": "query",
+              "param": "status",
+              "wire_name": "status"
+            },
+            {
+              "location": "query",
+              "param": "limit",
+              "wire_name": "limit"
+            },
+            {
+              "location": "query",
+              "param": "cursor",
+              "wire_name": "cursor"
+            }
+          ],
+          "path": "/tasks",
+          "responses": [
+            {
+              "outcome": "result",
+              "status": "200"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "idempotent": true,
+      "kind": "query",
+      "name": "list_tasks",
+      "namespace": [
+        "tasks"
+      ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "items"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "next_cursor"
+        ]
+      },
+      "params": [
+        {
+          "docs": "A query as in the app, such as `(today | overdue) & @home`",
+          "name": "query",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 1024,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "docs": "Only what is in this project",
+          "name": "project_id",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 64,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "docs": "Only what is in this section",
+          "name": "section_id",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 64,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "default": "open",
+          "docs": "Open tasks, completed ones, or both",
+          "name": "status",
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "ListTasksStatus"
+          }
+        },
+        {
+          "default": 100,
+          "docs": "The most to send in one page",
+          "name": "limit",
+          "required": false,
+          "type": {
+            "constraints": {
+              "maximum": 500.0,
+              "minimum": 1.0
+            },
+            "kind": "primitive",
+            "scalar": "integer"
+          }
+        },
+        {
+          "docs": "The `nextCursor` of the page before",
+          "name": "cursor",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 200
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "read_only": true,
+      "result": {
+        "kind": "ref",
+        "name": "ListTasksResponse"
+      },
+      "summary": "List tasks, oldest first",
+      "tags": [
+        "tasks"
+      ]
+    },
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
+          "method": "POST",
+          "params": [
+            {
+              "location": "body",
+              "param": "body",
+              "wire_name": "body"
+            }
+          ],
+          "path": "/tasks",
+          "request_media_type": "application/json",
+          "responses": [
+            {
+              "outcome": "result",
+              "status": "201"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "kind": "mutation",
+      "name": "add_task",
+      "namespace": [
+        "tasks"
+      ],
+      "params": [
+        {
+          "name": "body",
+          "type": {
+            "kind": "ref",
+            "name": "AddTaskBody"
+          }
+        }
+      ],
+      "result": {
+        "kind": "ref",
+        "name": "Task"
+      },
+      "summary": "Add a task from a task line, or from fields",
+      "tags": [
+        "tasks"
+      ]
+    },
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
+          "method": "GET",
+          "params": [
+            {
+              "explode": false,
+              "location": "path",
+              "param": "id",
+              "wire_name": "id"
+            }
+          ],
+          "path": "/tasks/{id}",
+          "responses": [
+            {
+              "outcome": "result",
+              "status": "200"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "idempotent": true,
+      "kind": "query",
+      "name": "get_task",
+      "namespace": [
+        "tasks"
+      ],
+      "params": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "read_only": true,
+      "result": {
+        "kind": "ref",
+        "name": "Task"
+      },
+      "summary": "Show a task",
+      "tags": [
+        "tasks"
+      ]
+    },
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
+          "method": "DELETE",
+          "params": [
+            {
+              "explode": false,
+              "location": "path",
+              "param": "id",
+              "wire_name": "id"
+            }
+          ],
+          "path": "/tasks/{id}",
+          "responses": [
+            {
+              "media_type": null,
+              "outcome": "result",
+              "status": "204"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "idempotent": true,
+      "kind": "mutation",
+      "name": "delete_task",
+      "namespace": [
+        "tasks"
+      ],
+      "params": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "result": null,
+      "summary": "Move a task to the trash, where it stays for 30 days",
+      "tags": [
+        "tasks"
+      ]
+    },
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
+          "method": "PATCH",
+          "params": [
+            {
+              "explode": false,
+              "location": "path",
+              "param": "id",
+              "wire_name": "id"
+            },
+            {
+              "location": "body",
+              "param": "body",
+              "wire_name": "body"
+            }
+          ],
+          "path": "/tasks/{id}",
+          "request_media_type": "application/json",
+          "responses": [
+            {
+              "outcome": "result",
+              "status": "200"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "kind": "mutation",
+      "name": "edit_task",
+      "namespace": [
+        "tasks"
+      ],
+      "params": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "body",
+          "type": {
+            "kind": "ref",
+            "name": "EditTaskBody"
+          }
+        }
+      ],
+      "result": {
+        "kind": "ref",
+        "name": "Task"
+      },
+      "summary": "Change or move a task; fields left out stay as they are",
+      "tags": [
+        "tasks"
+      ]
+    },
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
+          "method": "POST",
+          "params": [
+            {
+              "explode": false,
+              "location": "path",
+              "param": "id",
+              "wire_name": "id"
+            }
+          ],
+          "path": "/tasks/{id}/complete",
+          "responses": [
+            {
+              "outcome": "result",
+              "status": "200"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "kind": "mutation",
+      "name": "complete_task",
+      "namespace": [
+        "tasks"
+      ],
+      "params": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "result": {
+        "kind": "ref",
+        "name": "Task"
+      },
+      "summary": "Complete a task; a repeating one moves to its next date",
+      "tags": [
+        "tasks"
+      ]
+    },
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
+          "method": "POST",
+          "params": [
+            {
+              "explode": false,
+              "location": "path",
+              "param": "id",
+              "wire_name": "id"
+            }
+          ],
+          "path": "/tasks/{id}/reopen",
+          "responses": [
+            {
+              "outcome": "result",
+              "status": "200"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "kind": "mutation",
+      "name": "reopen_task",
+      "namespace": [
+        "tasks"
+      ],
+      "params": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "result": {
+        "kind": "ref",
+        "name": "Task"
+      },
+      "summary": "Reopen a completed task",
+      "tags": [
+        "tasks"
+      ]
+    },
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
+          "method": "GET",
+          "params": [
+            {
+              "location": "query",
+              "param": "limit",
+              "wire_name": "limit"
+            },
+            {
+              "location": "query",
+              "param": "cursor",
+              "wire_name": "cursor"
+            }
+          ],
+          "path": "/projects",
+          "responses": [
+            {
+              "outcome": "result",
+              "status": "200"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "idempotent": true,
+      "kind": "query",
+      "name": "list_projects",
+      "namespace": [
+        "projects"
+      ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "items"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "next_cursor"
+        ]
+      },
+      "params": [
+        {
+          "default": 100,
+          "docs": "The most to send in one page",
+          "name": "limit",
+          "required": false,
+          "type": {
+            "constraints": {
+              "maximum": 500.0,
+              "minimum": 1.0
+            },
+            "kind": "primitive",
+            "scalar": "integer"
+          }
+        },
+        {
+          "docs": "The `nextCursor` of the page before",
+          "name": "cursor",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 200
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "read_only": true,
+      "result": {
+        "kind": "ref",
+        "name": "ListProjectsResponse"
+      },
+      "summary": "List projects, oldest first",
+      "tags": [
+        "projects"
+      ]
+    },
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
+          "method": "POST",
+          "params": [
+            {
+              "location": "body",
+              "param": "body",
+              "wire_name": "body"
+            }
+          ],
+          "path": "/projects",
+          "request_media_type": "application/json",
+          "responses": [
+            {
+              "outcome": "result",
+              "status": "201"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "kind": "mutation",
+      "name": "add_project",
+      "namespace": [
+        "projects"
+      ],
+      "params": [
+        {
+          "name": "body",
+          "type": {
+            "kind": "ref",
+            "name": "AddProjectBody"
+          }
+        }
+      ],
+      "result": {
+        "kind": "ref",
+        "name": "Project"
+      },
+      "summary": "Add a project",
+      "tags": [
+        "projects"
+      ]
+    },
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
+          "method": "GET",
+          "params": [
+            {
+              "explode": false,
+              "location": "path",
+              "param": "id",
+              "wire_name": "id"
+            }
+          ],
+          "path": "/projects/{id}",
+          "responses": [
+            {
+              "outcome": "result",
+              "status": "200"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "idempotent": true,
+      "kind": "query",
+      "name": "get_project",
+      "namespace": [
+        "projects"
+      ],
+      "params": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "read_only": true,
+      "result": {
+        "kind": "ref",
+        "name": "Project"
+      },
+      "summary": "Show a project",
+      "tags": [
+        "projects"
+      ]
+    },
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
+          "method": "DELETE",
+          "params": [
+            {
+              "explode": false,
+              "location": "path",
+              "param": "id",
+              "wire_name": "id"
+            }
+          ],
+          "path": "/projects/{id}",
+          "responses": [
+            {
+              "media_type": null,
+              "outcome": "result",
+              "status": "204"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "idempotent": true,
+      "kind": "mutation",
+      "name": "delete_project",
+      "namespace": [
+        "projects"
+      ],
+      "params": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "result": null,
+      "summary": "Move a project to the trash, where it stays for 30 days",
+      "tags": [
+        "projects"
+      ]
+    },
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
+          "method": "PATCH",
+          "params": [
+            {
+              "explode": false,
+              "location": "path",
+              "param": "id",
+              "wire_name": "id"
+            },
+            {
+              "location": "body",
+              "param": "body",
+              "wire_name": "body"
+            }
+          ],
+          "path": "/projects/{id}",
+          "request_media_type": "application/json",
+          "responses": [
+            {
+              "outcome": "result",
+              "status": "200"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "kind": "mutation",
+      "name": "edit_project",
+      "namespace": [
+        "projects"
+      ],
+      "params": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "body",
+          "type": {
+            "kind": "ref",
+            "name": "EditProjectBody"
+          }
+        }
+      ],
+      "result": {
+        "kind": "ref",
+        "name": "Project"
+      },
+      "summary": "Change, archive, or bring back a project",
+      "tags": [
+        "projects"
+      ]
+    },
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
+          "method": "GET",
+          "params": [
+            {
+              "location": "query",
+              "param": "project_id",
+              "wire_name": "projectId"
+            },
+            {
+              "location": "query",
+              "param": "limit",
+              "wire_name": "limit"
+            },
+            {
+              "location": "query",
+              "param": "cursor",
+              "wire_name": "cursor"
+            }
+          ],
+          "path": "/sections",
+          "responses": [
+            {
+              "outcome": "result",
+              "status": "200"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "idempotent": true,
+      "kind": "query",
+      "name": "list_sections",
+      "namespace": [
+        "sections"
+      ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "items"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "next_cursor"
+        ]
+      },
+      "params": [
+        {
+          "docs": "Only what is in this project",
+          "name": "project_id",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 64,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "default": 100,
+          "docs": "The most to send in one page",
+          "name": "limit",
+          "required": false,
+          "type": {
+            "constraints": {
+              "maximum": 500.0,
+              "minimum": 1.0
+            },
+            "kind": "primitive",
+            "scalar": "integer"
+          }
+        },
+        {
+          "docs": "The `nextCursor` of the page before",
+          "name": "cursor",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 200
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "read_only": true,
+      "result": {
+        "kind": "ref",
+        "name": "ListSectionsResponse"
+      },
+      "summary": "List sections, oldest first",
+      "tags": [
+        "sections"
+      ]
+    },
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
+          "method": "POST",
+          "params": [
+            {
+              "location": "body",
+              "param": "body",
+              "wire_name": "body"
+            }
+          ],
+          "path": "/sections",
+          "request_media_type": "application/json",
+          "responses": [
+            {
+              "outcome": "result",
+              "status": "201"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "kind": "mutation",
+      "name": "add_section",
+      "namespace": [
+        "sections"
+      ],
+      "params": [
+        {
+          "name": "body",
+          "type": {
+            "kind": "ref",
+            "name": "AddSectionBody"
+          }
+        }
+      ],
+      "result": {
+        "kind": "ref",
+        "name": "Section"
+      },
+      "summary": "Add a section to a project",
+      "tags": [
+        "sections"
+      ]
+    },
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
+          "method": "DELETE",
+          "params": [
+            {
+              "explode": false,
+              "location": "path",
+              "param": "id",
+              "wire_name": "id"
+            }
+          ],
+          "path": "/sections/{id}",
+          "responses": [
+            {
+              "media_type": null,
+              "outcome": "result",
+              "status": "204"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "idempotent": true,
+      "kind": "mutation",
+      "name": "delete_section",
+      "namespace": [
+        "sections"
+      ],
+      "params": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "result": null,
+      "summary": "Move a section to the trash, where it stays for 30 days",
+      "tags": [
+        "sections"
+      ]
+    },
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
+          "method": "PATCH",
+          "params": [
+            {
+              "explode": false,
+              "location": "path",
+              "param": "id",
+              "wire_name": "id"
+            },
+            {
+              "location": "body",
+              "param": "body",
+              "wire_name": "body"
+            }
+          ],
+          "path": "/sections/{id}",
+          "request_media_type": "application/json",
+          "responses": [
+            {
+              "outcome": "result",
+              "status": "200"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "kind": "mutation",
+      "name": "edit_section",
+      "namespace": [
+        "sections"
+      ],
+      "params": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "body",
+          "type": {
+            "kind": "ref",
+            "name": "EditSectionBody"
+          }
+        }
+      ],
+      "result": {
+        "kind": "ref",
+        "name": "Section"
+      },
+      "summary": "Rename a section",
+      "tags": [
+        "sections"
+      ]
+    },
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
+          "method": "GET",
+          "params": [
+            {
+              "location": "query",
+              "param": "limit",
+              "wire_name": "limit"
+            },
+            {
+              "location": "query",
+              "param": "cursor",
+              "wire_name": "cursor"
+            }
+          ],
+          "path": "/labels",
+          "responses": [
+            {
+              "outcome": "result",
+              "status": "200"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "idempotent": true,
+      "kind": "query",
+      "name": "list_labels",
+      "namespace": [
+        "labels"
+      ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "items"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "next_cursor"
+        ]
+      },
+      "params": [
+        {
+          "default": 100,
+          "docs": "The most to send in one page",
+          "name": "limit",
+          "required": false,
+          "type": {
+            "constraints": {
+              "maximum": 500.0,
+              "minimum": 1.0
+            },
+            "kind": "primitive",
+            "scalar": "integer"
+          }
+        },
+        {
+          "docs": "The `nextCursor` of the page before",
+          "name": "cursor",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 200
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "read_only": true,
+      "result": {
+        "kind": "ref",
+        "name": "ListLabelsResponse"
+      },
+      "summary": "List labels, oldest first",
+      "tags": [
+        "labels"
+      ]
+    },
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
+          "method": "POST",
+          "params": [
+            {
+              "location": "body",
+              "param": "body",
+              "wire_name": "body"
+            }
+          ],
+          "path": "/labels",
+          "request_media_type": "application/json",
+          "responses": [
+            {
+              "outcome": "result",
+              "status": "201"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "kind": "mutation",
+      "name": "add_label",
+      "namespace": [
+        "labels"
+      ],
+      "params": [
+        {
+          "name": "body",
+          "type": {
+            "kind": "ref",
+            "name": "AddLabelBody"
+          }
+        }
+      ],
+      "result": {
+        "kind": "ref",
+        "name": "Label"
+      },
+      "summary": "Add a label, or get the one that already has the name",
+      "tags": [
+        "labels"
+      ]
+    },
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
+          "method": "DELETE",
+          "params": [
+            {
+              "explode": false,
+              "location": "path",
+              "param": "id",
+              "wire_name": "id"
+            }
+          ],
+          "path": "/labels/{id}",
+          "responses": [
+            {
+              "media_type": null,
+              "outcome": "result",
+              "status": "204"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "idempotent": true,
+      "kind": "mutation",
+      "name": "delete_label",
+      "namespace": [
+        "labels"
+      ],
+      "params": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "result": null,
+      "summary": "Move a label to the trash, where it stays for 30 days",
+      "tags": [
+        "labels"
+      ]
+    },
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
+          "method": "GET",
+          "params": [
+            {
+              "location": "query",
+              "param": "task_id",
+              "wire_name": "taskId"
+            },
+            {
+              "location": "query",
+              "param": "project_id",
+              "wire_name": "projectId"
+            },
+            {
+              "location": "query",
+              "param": "limit",
+              "wire_name": "limit"
+            },
+            {
+              "location": "query",
+              "param": "cursor",
+              "wire_name": "cursor"
+            }
+          ],
+          "path": "/comments",
+          "responses": [
+            {
+              "outcome": "result",
+              "status": "200"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "idempotent": true,
+      "kind": "query",
+      "name": "list_comments",
+      "namespace": [
+        "comments"
+      ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "items"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "next_cursor"
+        ]
+      },
+      "params": [
+        {
+          "docs": "Only those on this task",
+          "name": "task_id",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 64,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "docs": "Only those on this project",
+          "name": "project_id",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 64,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "default": 100,
+          "docs": "The most to send in one page",
+          "name": "limit",
+          "required": false,
+          "type": {
+            "constraints": {
+              "maximum": 500.0,
+              "minimum": 1.0
+            },
+            "kind": "primitive",
+            "scalar": "integer"
+          }
+        },
+        {
+          "docs": "The `nextCursor` of the page before",
+          "name": "cursor",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 200
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "read_only": true,
+      "result": {
+        "kind": "ref",
+        "name": "ListCommentsResponse"
+      },
+      "summary": "List comments, oldest first",
+      "tags": [
+        "comments"
+      ]
+    },
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
+          "method": "POST",
+          "params": [
+            {
+              "location": "body",
+              "param": "body",
+              "wire_name": "body"
+            }
+          ],
+          "path": "/comments",
+          "request_media_type": "application/json",
+          "responses": [
+            {
+              "outcome": "result",
+              "status": "201"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "kind": "mutation",
+      "name": "add_comment",
+      "namespace": [
+        "comments"
+      ],
+      "params": [
+        {
+          "name": "body",
+          "type": {
+            "kind": "ref",
+            "name": "AddCommentBody"
+          }
+        }
+      ],
+      "result": {
+        "kind": "ref",
+        "name": "Comment"
+      },
+      "summary": "Add a comment to a task or a project",
+      "tags": [
+        "comments"
+      ]
+    },
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
+          "method": "DELETE",
+          "params": [
+            {
+              "explode": false,
+              "location": "path",
+              "param": "id",
+              "wire_name": "id"
+            }
+          ],
+          "path": "/comments/{id}",
+          "responses": [
+            {
+              "media_type": null,
+              "outcome": "result",
+              "status": "204"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "idempotent": true,
+      "kind": "mutation",
+      "name": "delete_comment",
+      "namespace": [
+        "comments"
+      ],
+      "params": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "result": null,
+      "summary": "Move a comment to the trash, where it stays for 30 days",
+      "tags": [
+        "comments"
+      ]
+    },
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
+          "method": "PATCH",
+          "params": [
+            {
+              "explode": false,
+              "location": "path",
+              "param": "id",
+              "wire_name": "id"
+            },
+            {
+              "location": "body",
+              "param": "body",
+              "wire_name": "body"
+            }
+          ],
+          "path": "/comments/{id}",
+          "request_media_type": "application/json",
+          "responses": [
+            {
+              "outcome": "result",
+              "status": "200"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "kind": "mutation",
+      "name": "edit_comment",
+      "namespace": [
+        "comments"
+      ],
+      "params": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "body",
+          "type": {
+            "kind": "ref",
+            "name": "EditCommentBody"
+          }
+        }
+      ],
+      "result": {
+        "kind": "ref",
+        "name": "Comment"
+      },
+      "summary": "Change a comment you wrote",
+      "tags": [
+        "comments"
+      ]
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://your-domain.example/api/v1"
+    }
+  ],
+  "source": "openapi-3.0.3",
+  "types": [
+    {
+      "closed": true,
+      "fields": [
+        {
+          "docs": "The task to comment on. Send this or `projectId`",
+          "name": "task_id",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 64,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          },
+          "wire_name": "taskId"
+        },
+        {
+          "docs": "The project to comment on. Send this or `taskId`",
+          "name": "project_id",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 64,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          },
+          "wire_name": "projectId"
+        },
+        {
+          "name": "body",
+          "type": {
+            "constraints": {
+              "max_length": 15000,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "AddCommentBody"
+    },
+    {
+      "closed": true,
+      "fields": [
+        {
+          "name": "name",
+          "type": {
+            "constraints": {
+              "pattern": "^[^\\s@#{}]{1,60}$"
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "AddLabelBody"
+    },
+    {
+      "closed": true,
+      "fields": [
+        {
+          "name": "name",
+          "type": {
+            "constraints": {
+              "max_length": 120,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "description",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 16000
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "color",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 32,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "parent_id",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 64,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          },
+          "wire_name": "parentId"
+        },
+        {
+          "name": "team_id",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 64,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          },
+          "wire_name": "teamId"
+        }
+      ],
+      "kind": "record",
+      "name": "AddProjectBody"
+    },
+    {
+      "closed": true,
+      "fields": [
+        {
+          "name": "project_id",
+          "type": {
+            "constraints": {
+              "max_length": 64,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          },
+          "wire_name": "projectId"
+        },
+        {
+          "name": "name",
+          "type": {
+            "constraints": {
+              "max_length": 120,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "AddSectionBody"
+    },
+    {
+      "closed": true,
+      "fields": [
+        {
+          "docs": "A task line, such as `Pay rent every 1st #Home @bills p1`. Send this or `title`",
+          "name": "line",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 4000,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "docs": "A title taken as it is. Send this or `line`",
+          "name": "title",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 500,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "docs": "Notes",
+          "name": "description",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 16000
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "docs": "1 is the most urgent, 4 is none",
+          "name": "priority",
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "AddTaskBodyPriority"
+          }
+        },
+        {
+          "docs": "Every label it has, without @; replaces the rest",
+          "name": "labels",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_items": 50
+            },
+            "item": {
+              "constraints": {
+                "max_length": 60,
+                "min_length": 1
+              },
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "list"
+          }
+        },
+        {
+          "docs": "A date in words, such as `every monday 9am`",
+          "name": "due",
+          "required": false,
+          "type": {
+            "inner": {
+              "constraints": {
+                "max_length": 200,
+                "min_length": 1
+              },
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          }
+        },
+        {
+          "docs": "The last day it can be done, as `2027-03-01`",
+          "name": "deadline",
+          "required": false,
+          "type": {
+            "inner": {
+              "constraints": {
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          }
+        },
+        {
+          "docs": "How long it takes",
+          "name": "duration_minutes",
+          "required": false,
+          "type": {
+            "inner": {
+              "constraints": {
+                "maximum": 1440.0,
+                "minimum": 1.0
+              },
+              "kind": "primitive",
+              "scalar": "integer"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "durationMinutes"
+        },
+        {
+          "docs": "Who does it, in a shared project",
+          "name": "assignee_id",
+          "required": false,
+          "type": {
+            "inner": {
+              "constraints": {
+                "max_length": 64,
+                "min_length": 1
+              },
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "assigneeId"
+        },
+        {
+          "docs": "The project to put it in",
+          "name": "project_id",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 64,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          },
+          "wire_name": "projectId"
+        },
+        {
+          "name": "section_id",
+          "required": false,
+          "type": {
+            "inner": {
+              "constraints": {
+                "max_length": 64,
+                "min_length": 1
+              },
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "sectionId"
+        },
+        {
+          "docs": "The task it is a sub-task of",
+          "name": "parent_id",
+          "required": false,
+          "type": {
+            "inner": {
+              "constraints": {
+                "max_length": 64,
+                "min_length": 1
+              },
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "parentId"
+        }
+      ],
+      "kind": "record",
+      "name": "AddTaskBody"
+    },
+    {
+      "docs": "1 is the most urgent, 4 is none",
+      "kind": "enum",
+      "name": "AddTaskBodyPriority",
+      "values": [
+        {
+          "name": "v1",
+          "value": 1
+        },
+        {
+          "name": "v2",
+          "value": 2
+        },
+        {
+          "name": "v3",
+          "value": 3
+        },
+        {
+          "name": "v4",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "constraints": {
+              "max_length": 64,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "task_id",
+          "type": {
+            "inner": {
+              "constraints": {
+                "max_length": 64,
+                "min_length": 1
+              },
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "taskId"
+        },
+        {
+          "name": "project_id",
+          "type": {
+            "inner": {
+              "constraints": {
+                "max_length": 64,
+                "min_length": 1
+              },
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "projectId"
+        },
+        {
+          "name": "author_id",
+          "type": {
+            "inner": {
+              "constraints": {
+                "max_length": 64,
+                "min_length": 1
+              },
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "authorId"
+        },
+        {
+          "name": "body",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "attachments",
+          "type": {
+            "item": {
+              "kind": "ref",
+              "name": "CommentAttachmentsItem"
+            },
+            "kind": "list"
+          }
+        },
+        {
+          "name": "created_at",
+          "type": {
+            "format": "date-time",
+            "kind": "primitive",
+            "scalar": "datetime"
+          },
+          "wire_name": "createdAt"
+        },
+        {
+          "name": "updated_at",
+          "type": {
+            "format": "date-time",
+            "kind": "primitive",
+            "scalar": "datetime"
+          },
+          "wire_name": "updatedAt"
+        }
+      ],
+      "kind": "record",
+      "name": "Comment"
+    },
+    {
+      "fields": [
+        {
+          "name": "name",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "type",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "size",
+          "type": {
+            "constraints": {
+              "maximum": 9007199254740991.0,
+              "minimum": -9007199254740991.0
+            },
+            "kind": "primitive",
+            "scalar": "integer"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "CommentAttachmentsItem"
+    },
+    {
+      "closed": true,
+      "fields": [
+        {
+          "name": "body",
+          "type": {
+            "constraints": {
+              "max_length": 15000,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "EditCommentBody"
+    },
+    {
+      "closed": true,
+      "fields": [
+        {
+          "name": "name",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 120,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "description",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 16000
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "color",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 32,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "favorite",
+          "required": false,
+          "type": {
+            "kind": "primitive",
+            "scalar": "boolean"
+          }
+        },
+        {
+          "name": "archived",
+          "required": false,
+          "type": {
+            "kind": "primitive",
+            "scalar": "boolean"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "EditProjectBody"
+    },
+    {
+      "closed": true,
+      "fields": [
+        {
+          "name": "name",
+          "type": {
+            "constraints": {
+              "max_length": 120,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "EditSectionBody"
+    },
+    {
+      "closed": true,
+      "fields": [
+        {
+          "name": "title",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 500,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "docs": "Notes",
+          "name": "description",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 16000
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "docs": "1 is the most urgent, 4 is none",
+          "name": "priority",
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "EditTaskBodyPriority"
+          }
+        },
+        {
+          "docs": "Every label it has, without @; replaces the rest",
+          "name": "labels",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_items": 50
+            },
+            "item": {
+              "constraints": {
+                "max_length": 60,
+                "min_length": 1
+              },
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "list"
+          }
+        },
+        {
+          "docs": "A date in words, such as `every monday 9am`",
+          "name": "due",
+          "required": false,
+          "type": {
+            "inner": {
+              "constraints": {
+                "max_length": 200,
+                "min_length": 1
+              },
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          }
+        },
+        {
+          "docs": "The last day it can be done, as `2027-03-01`",
+          "name": "deadline",
+          "required": false,
+          "type": {
+            "inner": {
+              "constraints": {
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          }
+        },
+        {
+          "docs": "How long it takes",
+          "name": "duration_minutes",
+          "required": false,
+          "type": {
+            "inner": {
+              "constraints": {
+                "maximum": 1440.0,
+                "minimum": 1.0
+              },
+              "kind": "primitive",
+              "scalar": "integer"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "durationMinutes"
+        },
+        {
+          "docs": "Who does it, in a shared project",
+          "name": "assignee_id",
+          "required": false,
+          "type": {
+            "inner": {
+              "constraints": {
+                "max_length": 64,
+                "min_length": 1
+              },
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "assigneeId"
+        },
+        {
+          "docs": "The project to put it in",
+          "name": "project_id",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 64,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          },
+          "wire_name": "projectId"
+        },
+        {
+          "name": "section_id",
+          "required": false,
+          "type": {
+            "inner": {
+              "constraints": {
+                "max_length": 64,
+                "min_length": 1
+              },
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "sectionId"
+        },
+        {
+          "docs": "The task it is a sub-task of",
+          "name": "parent_id",
+          "required": false,
+          "type": {
+            "inner": {
+              "constraints": {
+                "max_length": 64,
+                "min_length": 1
+              },
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "parentId"
+        }
+      ],
+      "kind": "record",
+      "name": "EditTaskBody"
+    },
+    {
+      "docs": "1 is the most urgent, 4 is none",
+      "kind": "enum",
+      "name": "EditTaskBodyPriority",
+      "values": [
+        {
+          "name": "v1",
+          "value": 1
+        },
+        {
+          "name": "v2",
+          "value": 2
+        },
+        {
+          "name": "v3",
+          "value": 3
+        },
+        {
+          "name": "v4",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "fields": [
+        {
+          "name": "error",
+          "type": {
+            "kind": "ref",
+            "name": "ErrorError"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "Error"
+    },
+    {
+      "fields": [
+        {
+          "name": "code",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "message",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "ErrorError"
+    },
+    {
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "constraints": {
+              "max_length": 64,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "name",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "color",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "team_id",
+          "type": {
+            "inner": {
+              "constraints": {
+                "max_length": 64,
+                "min_length": 1
+              },
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "teamId"
+        },
+        {
+          "name": "favorite",
+          "type": {
+            "kind": "primitive",
+            "scalar": "boolean"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "Label"
+    },
+    {
+      "fields": [
+        {
+          "name": "items",
+          "type": {
+            "item": {
+              "kind": "ref",
+              "name": "Comment"
+            },
+            "kind": "list"
+          }
+        },
+        {
+          "name": "next_cursor",
+          "type": {
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "nextCursor"
+        }
+      ],
+      "kind": "record",
+      "name": "ListCommentsResponse"
+    },
+    {
+      "fields": [
+        {
+          "name": "items",
+          "type": {
+            "item": {
+              "kind": "ref",
+              "name": "Label"
+            },
+            "kind": "list"
+          }
+        },
+        {
+          "name": "next_cursor",
+          "type": {
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "nextCursor"
+        }
+      ],
+      "kind": "record",
+      "name": "ListLabelsResponse"
+    },
+    {
+      "fields": [
+        {
+          "name": "items",
+          "type": {
+            "item": {
+              "kind": "ref",
+              "name": "Project"
+            },
+            "kind": "list"
+          }
+        },
+        {
+          "name": "next_cursor",
+          "type": {
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "nextCursor"
+        }
+      ],
+      "kind": "record",
+      "name": "ListProjectsResponse"
+    },
+    {
+      "fields": [
+        {
+          "name": "items",
+          "type": {
+            "item": {
+              "kind": "ref",
+              "name": "Section"
+            },
+            "kind": "list"
+          }
+        },
+        {
+          "name": "next_cursor",
+          "type": {
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "nextCursor"
+        }
+      ],
+      "kind": "record",
+      "name": "ListSectionsResponse"
+    },
+    {
+      "fields": [
+        {
+          "name": "items",
+          "type": {
+            "item": {
+              "kind": "ref",
+              "name": "Task"
+            },
+            "kind": "list"
+          }
+        },
+        {
+          "name": "next_cursor",
+          "type": {
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "nextCursor"
+        }
+      ],
+      "kind": "record",
+      "name": "ListTasksResponse"
+    },
+    {
+      "kind": "enum",
+      "name": "ListTasksStatus",
+      "values": [
+        {
+          "name": "open",
+          "value": "open"
+        },
+        {
+          "name": "completed",
+          "value": "completed"
+        },
+        {
+          "name": "all",
+          "value": "all"
+        }
+      ]
+    },
+    {
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "constraints": {
+              "max_length": 64,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "name",
+          "type": {
+            "constraints": {
+              "max_length": 120,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "description",
+          "type": {
+            "constraints": {
+              "max_length": 16000
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "color",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "parent_id",
+          "type": {
+            "inner": {
+              "constraints": {
+                "max_length": 64,
+                "min_length": 1
+              },
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "parentId"
+        },
+        {
+          "name": "team_id",
+          "type": {
+            "inner": {
+              "constraints": {
+                "max_length": 64,
+                "min_length": 1
+              },
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "teamId"
+        },
+        {
+          "name": "is_inbox",
+          "type": {
+            "kind": "primitive",
+            "scalar": "boolean"
+          },
+          "wire_name": "isInbox"
+        },
+        {
+          "name": "favorite",
+          "type": {
+            "kind": "primitive",
+            "scalar": "boolean"
+          }
+        },
+        {
+          "name": "archived",
+          "type": {
+            "kind": "primitive",
+            "scalar": "boolean"
+          }
+        },
+        {
+          "name": "created_at",
+          "type": {
+            "format": "date-time",
+            "kind": "primitive",
+            "scalar": "datetime"
+          },
+          "wire_name": "createdAt"
+        },
+        {
+          "name": "updated_at",
+          "type": {
+            "format": "date-time",
+            "kind": "primitive",
+            "scalar": "datetime"
+          },
+          "wire_name": "updatedAt"
+        }
+      ],
+      "kind": "record",
+      "name": "Project"
+    },
+    {
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "constraints": {
+              "max_length": 64,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "project_id",
+          "type": {
+            "constraints": {
+              "max_length": 64,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          },
+          "wire_name": "projectId"
+        },
+        {
+          "name": "name",
+          "type": {
+            "constraints": {
+              "max_length": 120,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "created_at",
+          "type": {
+            "format": "date-time",
+            "kind": "primitive",
+            "scalar": "datetime"
+          },
+          "wire_name": "createdAt"
+        },
+        {
+          "name": "updated_at",
+          "type": {
+            "format": "date-time",
+            "kind": "primitive",
+            "scalar": "datetime"
+          },
+          "wire_name": "updatedAt"
+        }
+      ],
+      "kind": "record",
+      "name": "Section"
+    },
+    {
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "constraints": {
+              "max_length": 64,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "title",
+          "type": {
+            "constraints": {
+              "max_length": 500,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "description",
+          "type": {
+            "constraints": {
+              "max_length": 16000
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "project_id",
+          "type": {
+            "constraints": {
+              "max_length": 64,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          },
+          "wire_name": "projectId"
+        },
+        {
+          "name": "section_id",
+          "type": {
+            "inner": {
+              "constraints": {
+                "max_length": 64,
+                "min_length": 1
+              },
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "sectionId"
+        },
+        {
+          "name": "parent_id",
+          "type": {
+            "inner": {
+              "constraints": {
+                "max_length": 64,
+                "min_length": 1
+              },
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "parentId"
+        },
+        {
+          "docs": "1 is the most urgent",
+          "name": "priority",
+          "type": {
+            "kind": "ref",
+            "name": "TaskPriority"
+          }
+        },
+        {
+          "name": "labels",
+          "type": {
+            "constraints": {
+              "max_items": 50
+            },
+            "item": {
+              "constraints": {
+                "max_length": 60,
+                "min_length": 1
+              },
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "list"
+          }
+        },
+        {
+          "name": "assignee_id",
+          "type": {
+            "inner": {
+              "constraints": {
+                "max_length": 64,
+                "min_length": 1
+              },
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "assigneeId"
+        },
+        {
+          "name": "due",
+          "type": {
+            "inner": {
+              "kind": "ref",
+              "name": "TaskDue"
+            },
+            "kind": "nullable"
+          }
+        },
+        {
+          "name": "deadline",
+          "type": {
+            "inner": {
+              "constraints": {
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          }
+        },
+        {
+          "name": "duration_minutes",
+          "type": {
+            "inner": {
+              "constraints": {
+                "maximum": 1440.0,
+                "minimum": 1.0
+              },
+              "kind": "primitive",
+              "scalar": "integer"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "durationMinutes"
+        },
+        {
+          "name": "completed_at",
+          "type": {
+            "inner": {
+              "format": "date-time",
+              "kind": "primitive",
+              "scalar": "datetime"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "completedAt"
+        },
+        {
+          "name": "created_at",
+          "type": {
+            "format": "date-time",
+            "kind": "primitive",
+            "scalar": "datetime"
+          },
+          "wire_name": "createdAt"
+        },
+        {
+          "name": "updated_at",
+          "type": {
+            "format": "date-time",
+            "kind": "primitive",
+            "scalar": "datetime"
+          },
+          "wire_name": "updatedAt"
+        }
+      ],
+      "kind": "record",
+      "name": "Task"
+    },
+    {
+      "fields": [
+        {
+          "name": "date",
+          "type": {
+            "constraints": {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "time",
+          "type": {
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          }
+        },
+        {
+          "name": "repeats",
+          "type": {
+            "kind": "primitive",
+            "scalar": "boolean"
+          }
+        },
+        {
+          "name": "text",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "TaskDue"
+    },
+    {
+      "docs": "1 is the most urgent",
+      "kind": "enum",
+      "name": "TaskPriority",
+      "values": [
+        {
+          "name": "v1",
+          "value": 1
+        },
+        {
+          "name": "v2",
+          "value": 2
+        },
+        {
+          "name": "v3",
+          "value": 3
+        },
+        {
+          "name": "v4",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "constraints": {
+              "max_length": 64,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "name",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "time_zone",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          },
+          "wire_name": "timeZone"
+        },
+        {
+          "name": "inbox_id",
+          "type": {
+            "constraints": {
+              "max_length": 64,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          },
+          "wire_name": "inboxId"
+        }
+      ],
+      "kind": "record",
+      "name": "User"
+    }
+  ],
+  "version": "1.0.1"
+}

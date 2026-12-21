@@ -1,0 +1,272 @@
+"""Types generated from the semantic model. Do not edit."""
+
+# ruff: noqa: E501, UP013
+from __future__ import annotations
+
+from typing import Literal, NotRequired, TypedDict
+
+__all__ = ['AddCommentBody', 'AddLabelBody', 'AddProjectBody', 'AddSectionBody', 'AddTaskBody', 'AddTaskBodyPriority', 'Comment', 'CommentAttachmentsItem', 'EditCommentBody', 'EditProjectBody', 'EditSectionBody', 'EditTaskBody', 'EditTaskBodyPriority', 'Error', 'ErrorError', 'Label', 'ListCommentsResponse', 'ListLabelsResponse', 'ListProjectsResponse', 'ListSectionsResponse', 'ListTasksResponse', 'ListTasksStatus', 'Project', 'Section', 'Task', 'TaskDue', 'TaskPriority', 'User']
+
+AddCommentBody = TypedDict(
+    'AddCommentBody',
+    {
+    'task_id': NotRequired["str"],
+    'project_id': NotRequired["str"],
+    'body': "str",
+    },
+)
+
+AddLabelBody = TypedDict(
+    'AddLabelBody',
+    {
+    'name': "str",
+    },
+)
+
+AddProjectBody = TypedDict(
+    'AddProjectBody',
+    {
+    'name': "str",
+    'description': NotRequired["str"],
+    'color': NotRequired["str"],
+    'parent_id': NotRequired["str"],
+    'team_id': NotRequired["str"],
+    },
+)
+
+AddSectionBody = TypedDict(
+    'AddSectionBody',
+    {
+    'project_id': "str",
+    'name': "str",
+    },
+)
+
+AddTaskBody = TypedDict(
+    'AddTaskBody',
+    {
+    'line': NotRequired["str"],
+    'title': NotRequired["str"],
+    'description': NotRequired["str"],
+    'priority': NotRequired["AddTaskBodyPriority"],
+    'labels': NotRequired["list[str]"],
+    'due': NotRequired["str | None"],
+    'deadline': NotRequired["str | None"],
+    'duration_minutes': NotRequired["int | None"],
+    'assignee_id': NotRequired["str | None"],
+    'project_id': NotRequired["str"],
+    'section_id': NotRequired["str | None"],
+    'parent_id': NotRequired["str | None"],
+    },
+)
+
+type AddTaskBodyPriority = Literal[1, 2, 3, 4]
+"""1 is the most urgent, 4 is none"""
+
+Comment = TypedDict(
+    'Comment',
+    {
+    'id': "str",
+    'task_id': "str | None",
+    'project_id': "str | None",
+    'author_id': "str | None",
+    'body': "str",
+    'attachments': "list[CommentAttachmentsItem]",
+    'created_at': "str",
+    'updated_at': "str",
+    },
+)
+
+CommentAttachmentsItem = TypedDict(
+    'CommentAttachmentsItem',
+    {
+    'name': "str",
+    'type': "str",
+    'size': "int",
+    },
+)
+
+EditCommentBody = TypedDict(
+    'EditCommentBody',
+    {
+    'body': "str",
+    },
+)
+
+EditProjectBody = TypedDict(
+    'EditProjectBody',
+    {
+    'name': NotRequired["str"],
+    'description': NotRequired["str"],
+    'color': NotRequired["str"],
+    'favorite': NotRequired["bool"],
+    'archived': NotRequired["bool"],
+    },
+)
+
+EditSectionBody = TypedDict(
+    'EditSectionBody',
+    {
+    'name': "str",
+    },
+)
+
+EditTaskBody = TypedDict(
+    'EditTaskBody',
+    {
+    'title': NotRequired["str"],
+    'description': NotRequired["str"],
+    'priority': NotRequired["EditTaskBodyPriority"],
+    'labels': NotRequired["list[str]"],
+    'due': NotRequired["str | None"],
+    'deadline': NotRequired["str | None"],
+    'duration_minutes': NotRequired["int | None"],
+    'assignee_id': NotRequired["str | None"],
+    'project_id': NotRequired["str"],
+    'section_id': NotRequired["str | None"],
+    'parent_id': NotRequired["str | None"],
+    },
+)
+
+type EditTaskBodyPriority = Literal[1, 2, 3, 4]
+"""1 is the most urgent, 4 is none"""
+
+Error = TypedDict(
+    'Error',
+    {
+    'error': "ErrorError",
+    },
+)
+
+ErrorError = TypedDict(
+    'ErrorError',
+    {
+    'code': "str",
+    'message': "str",
+    },
+)
+
+Label = TypedDict(
+    'Label',
+    {
+    'id': "str",
+    'name': "str",
+    'color': "str",
+    'team_id': "str | None",
+    'favorite': "bool",
+    },
+)
+
+ListCommentsResponse = TypedDict(
+    'ListCommentsResponse',
+    {
+    'items': "list[Comment]",
+    'next_cursor': "str | None",
+    },
+)
+
+ListLabelsResponse = TypedDict(
+    'ListLabelsResponse',
+    {
+    'items': "list[Label]",
+    'next_cursor': "str | None",
+    },
+)
+
+ListProjectsResponse = TypedDict(
+    'ListProjectsResponse',
+    {
+    'items': "list[Project]",
+    'next_cursor': "str | None",
+    },
+)
+
+ListSectionsResponse = TypedDict(
+    'ListSectionsResponse',
+    {
+    'items': "list[Section]",
+    'next_cursor': "str | None",
+    },
+)
+
+ListTasksResponse = TypedDict(
+    'ListTasksResponse',
+    {
+    'items': "list[Task]",
+    'next_cursor': "str | None",
+    },
+)
+
+type ListTasksStatus = Literal['open', 'completed', 'all']
+
+Project = TypedDict(
+    'Project',
+    {
+    'id': "str",
+    'name': "str",
+    'description': "str",
+    'color': "str",
+    'parent_id': "str | None",
+    'team_id': "str | None",
+    'is_inbox': "bool",
+    'favorite': "bool",
+    'archived': "bool",
+    'created_at': "str",
+    'updated_at': "str",
+    },
+)
+
+Section = TypedDict(
+    'Section',
+    {
+    'id': "str",
+    'project_id': "str",
+    'name': "str",
+    'created_at': "str",
+    'updated_at': "str",
+    },
+)
+
+Task = TypedDict(
+    'Task',
+    {
+    'id': "str",
+    'title': "str",
+    'description': "str",
+    'project_id': "str",
+    'section_id': "str | None",
+    'parent_id': "str | None",
+    'priority': "TaskPriority",
+    'labels': "list[str]",
+    'assignee_id': "str | None",
+    'due': "TaskDue | None",
+    'deadline': "str | None",
+    'duration_minutes': "int | None",
+    'completed_at': "str | None",
+    'created_at': "str",
+    'updated_at': "str",
+    },
+)
+
+TaskDue = TypedDict(
+    'TaskDue',
+    {
+    'date': "str",
+    'time': "str | None",
+    'repeats': "bool",
+    'text': "str",
+    },
+)
+
+type TaskPriority = Literal[1, 2, 3, 4]
+"""1 is the most urgent"""
+
+User = TypedDict(
+    'User',
+    {
+    'id': "str",
+    'name': "str",
+    'time_zone': "str",
+    'inbox_id': "str",
+    },
+)

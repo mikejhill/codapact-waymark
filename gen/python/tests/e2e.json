@@ -1,0 +1,556 @@
+{
+  "dry_runs": [
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "GET",
+      "name": "comments list",
+      "path": "/comments$",
+      "run": [
+        "comments",
+        "list"
+      ]
+    },
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "POST",
+      "name": "comments add",
+      "path": "/comments$",
+      "run": [
+        "comments",
+        "add",
+        "--body",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "DELETE",
+      "name": "comments delete",
+      "path": "/comments/[^/]+$",
+      "run": [
+        "comments",
+        "delete",
+        "sample",
+        "--yes"
+      ]
+    },
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "PATCH",
+      "name": "comments edit",
+      "path": "/comments/[^/]+$",
+      "run": [
+        "comments",
+        "edit",
+        "sample",
+        "--body",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "GET",
+      "name": "labels list",
+      "path": "/labels$",
+      "run": [
+        "labels",
+        "list"
+      ]
+    },
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "POST",
+      "name": "labels add",
+      "path": "/labels$",
+      "run": [
+        "labels",
+        "add",
+        "--name",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "DELETE",
+      "name": "labels delete",
+      "path": "/labels/[^/]+$",
+      "run": [
+        "labels",
+        "delete",
+        "sample",
+        "--yes"
+      ]
+    },
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "GET",
+      "name": "projects list",
+      "path": "/projects$",
+      "run": [
+        "projects",
+        "list"
+      ]
+    },
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "POST",
+      "name": "projects add",
+      "path": "/projects$",
+      "run": [
+        "projects",
+        "add",
+        "--name",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "GET",
+      "name": "projects get",
+      "path": "/projects/[^/]+$",
+      "run": [
+        "projects",
+        "get",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "DELETE",
+      "name": "projects delete",
+      "path": "/projects/[^/]+$",
+      "run": [
+        "projects",
+        "delete",
+        "sample",
+        "--yes"
+      ]
+    },
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "PATCH",
+      "name": "projects edit",
+      "path": "/projects/[^/]+$",
+      "run": [
+        "projects",
+        "edit",
+        "sample",
+        "--name",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "GET",
+      "name": "sections list",
+      "path": "/sections$",
+      "run": [
+        "sections",
+        "list"
+      ]
+    },
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "POST",
+      "name": "sections add",
+      "path": "/sections$",
+      "run": [
+        "sections",
+        "add",
+        "--project-id",
+        "sample",
+        "--name",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "DELETE",
+      "name": "sections delete",
+      "path": "/sections/[^/]+$",
+      "run": [
+        "sections",
+        "delete",
+        "sample",
+        "--yes"
+      ]
+    },
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "PATCH",
+      "name": "sections edit",
+      "path": "/sections/[^/]+$",
+      "run": [
+        "sections",
+        "edit",
+        "sample",
+        "--name",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "GET",
+      "name": "tasks list",
+      "path": "/tasks$",
+      "run": [
+        "tasks",
+        "list"
+      ]
+    },
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "POST",
+      "name": "tasks add",
+      "path": "/tasks$",
+      "run": [
+        "tasks",
+        "add",
+        "--line",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "GET",
+      "name": "tasks get",
+      "path": "/tasks/[^/]+$",
+      "run": [
+        "tasks",
+        "get",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "DELETE",
+      "name": "tasks delete",
+      "path": "/tasks/[^/]+$",
+      "run": [
+        "tasks",
+        "delete",
+        "sample",
+        "--yes"
+      ]
+    },
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "PATCH",
+      "name": "tasks edit",
+      "path": "/tasks/[^/]+$",
+      "run": [
+        "tasks",
+        "edit",
+        "sample",
+        "--title",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "POST",
+      "name": "tasks complete",
+      "path": "/tasks/[^/]+/complete$",
+      "run": [
+        "tasks",
+        "complete",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "POST",
+      "name": "tasks reopen",
+      "path": "/tasks/[^/]+/reopen$",
+      "run": [
+        "tasks",
+        "reopen",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "GET",
+      "name": "user get",
+      "path": "/user$",
+      "run": [
+        "user",
+        "get"
+      ]
+    }
+  ],
+  "help": [
+    [
+      "comments",
+      "list"
+    ],
+    [
+      "comments",
+      "add"
+    ],
+    [
+      "comments",
+      "delete"
+    ],
+    [
+      "comments",
+      "edit"
+    ],
+    [
+      "labels",
+      "list"
+    ],
+    [
+      "labels",
+      "add"
+    ],
+    [
+      "labels",
+      "delete"
+    ],
+    [
+      "projects",
+      "list"
+    ],
+    [
+      "projects",
+      "add"
+    ],
+    [
+      "projects",
+      "get"
+    ],
+    [
+      "projects",
+      "delete"
+    ],
+    [
+      "projects",
+      "edit"
+    ],
+    [
+      "sections",
+      "list"
+    ],
+    [
+      "sections",
+      "add"
+    ],
+    [
+      "sections",
+      "delete"
+    ],
+    [
+      "sections",
+      "edit"
+    ],
+    [
+      "tasks",
+      "list"
+    ],
+    [
+      "tasks",
+      "add"
+    ],
+    [
+      "tasks",
+      "get"
+    ],
+    [
+      "tasks",
+      "delete"
+    ],
+    [
+      "tasks",
+      "edit"
+    ],
+    [
+      "tasks",
+      "complete"
+    ],
+    [
+      "tasks",
+      "reopen"
+    ],
+    [
+      "user",
+      "get"
+    ]
+  ],
+  "package": "codapact_waymark",
+  "prefix": "WAYMARK",
+  "program": "codapact-waymark",
+  "response_validation": "strict",
+  "scenarios": [
+    {
+      "auth": "required",
+      "expect": {
+        "not_empty": [
+          "id",
+          "inbox_id"
+        ]
+      },
+      "name": "signed-in user",
+      "run": [
+        "-o",
+        "json",
+        "user",
+        "get"
+      ]
+    },
+    {
+      "auth": "required",
+      "name": "tasks due today",
+      "run": [
+        "-o",
+        "json",
+        "tasks",
+        "list",
+        "--query",
+        "today"
+      ]
+    },
+    {
+      "auth": "none",
+      "expect": {
+        "exit": 3
+      },
+      "name": "anonymous call is an auth error",
+      "run": [
+        "user",
+        "get"
+      ]
+    }
+  ],
+  "schemes": [
+    {
+      "kind": "bearer",
+      "location": null,
+      "name": "token",
+      "wire": null
+    }
+  ],
+  "smoke": [
+    {
+      "auth": [
+        [
+          "token"
+        ]
+      ],
+      "name": "comments list",
+      "run": [
+        "comments",
+        "list"
+      ]
+    },
+    {
+      "auth": [
+        [
+          "token"
+        ]
+      ],
+      "name": "labels list",
+      "run": [
+        "labels",
+        "list"
+      ]
+    },
+    {
+      "auth": [
+        [
+          "token"
+        ]
+      ],
+      "name": "projects list",
+      "run": [
+        "projects",
+        "list"
+      ]
+    },
+    {
+      "auth": [
+        [
+          "token"
+        ]
+      ],
+      "name": "sections list",
+      "run": [
+        "sections",
+        "list"
+      ]
+    },
+    {
+      "auth": [
+        [
+          "token"
+        ]
+      ],
+      "name": "tasks list",
+      "run": [
+        "tasks",
+        "list"
+      ]
+    },
+    {
+      "auth": [
+        [
+          "token"
+        ]
+      ],
+      "name": "user get",
+      "run": [
+        "user",
+        "get"
+      ]
+    }
+  ],
+  "suite_version": 2
+}
