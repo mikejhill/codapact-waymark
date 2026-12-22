@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/mikejhill/codapact-waymark/compare/v0.1.0...v0.2.0) (2026-12-22)
+
+
+### Features
+
+* trust a server's self-made certificate ([#3](https://github.com/mikejhill/codapact-waymark/issues/3)) ([5dbbb62](https://github.com/mikejhill/codapact-waymark/commit/5dbbb62a912e44fb93f0d38143d0837dc266cf1b))
+
 ## 0.1.0 (2026-12-22)
 
 
