@@ -1,0 +1,13 @@
+# Changelog
+
+## 0.1.0 (2026-12-22)
+
+
+### Features
+
+* add coda for Waymark ([574bd9b](https://github.com/mikejhill/codapact-waymark/commit/574bd9bb44e325bcec9345dafea0aafd968adba4))
+
+
+### Documentation
+
+* name the address that reaches a local server ([#1](https://github.com/mikejhill/codapact-waymark/issues/1)) ([94e728c](https://github.com/mikejhill/codapact-waymark/commit/94e728ce4d089017d43031e7557c70507f27f08d))
