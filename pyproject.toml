@@ -9,7 +9,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Mike Hill" }]
 requires-python = ">=3.13"
-dependencies = ["codapact[keyring]>=0.23.1,<0.24"]
+dependencies = ["codapact[keyring]>=0.24.0,<0.25"]
 keywords = ["waymark", "tasks", "todo", "cli", "api-client", "codapact"]
 classifiers = [
     "Environment :: Console",
@@ -30,7 +30,7 @@ Issues = "https://github.com/mikejhill/codapact-waymark/issues"
 Generator = "https://github.com/mikejhill/codapact"
 
 [dependency-groups]
-dev = ["codapact[keyring]==0.23.1", "pytest>=8"]
+dev = ["codapact[keyring]==0.24.0", "pytest>=8"]
 
 [tool.uv.build-backend]
 module-name = "codapact_waymark"
