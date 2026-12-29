@@ -59,7 +59,7 @@ jobs:
     services:
       waymark:
         # The release openapi.json was taken from.
-        image: ghcr.io/mikejhill/waymark:1.0.1
+        image: ghcr.io/mikejhill/waymark:1.0.1@sha256:7f07e4307802449010265612ddf417ad786523f41405640ebb0c7ce4662b7a9a
         env:
           # Plain HTTP on the runner's loopback only; the server and its data end with the job.
           WAYMARK_PLAIN_HTTP: 'true'
