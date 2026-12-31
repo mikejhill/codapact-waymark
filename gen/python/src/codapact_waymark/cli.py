@@ -12,7 +12,7 @@ from codapact.runtime.cli import CliRuntime, compact, integer
 from .client import Client
 from .client import _model as _api_model
 
-RUNTIME = CliRuntime(program='codapact-waymark', env_prefix='WAYMARK', version='0.1.0', distribution='codapact-waymark', api_name='Waymark API', api_version='1.0.1', model=_api_model, auth_plugin='', auth_config={'token': {'docs': 'In Waymark, open Settings > Integrations and make a token. Choose Read Only unless you want to change tasks. It is shown once, with the commands that set up this tool.', 'check': 'get_user', 'labels': {'secret': 'Token'}}}, skill='codapact_waymark')
+RUNTIME = CliRuntime(program='codapact-waymark', env_prefix='WAYMARK', version='0.1.0', distribution='codapact-waymark', api_name='Waymark API', api_version='1.20.0', model=_api_model, auth_plugin='', auth_config={'token': {'docs': 'In Waymark, open Settings > Integrations and make a token. Choose Read Only unless you want to change tasks. It is shown once, with the commands that set up this tool.', 'check': 'get_user', 'labels': {'secret': 'Token'}}}, skill='codapact_waymark')
 RAW = argparse.RawDescriptionHelpFormatter
 
 
@@ -150,7 +150,7 @@ def _run_tasks_edit(client: Client, args: argparse.Namespace) -> Any:
 
 def _run_tasks_complete(client: Client, args: argparse.Namespace) -> Any:
     RUNTIME.require(args, 'p_id', 'ID (or --id)')
-    kwargs = compact({'id': getattr(args, 'p_id', None)})
+    kwargs = compact({'id': getattr(args, 'p_id', None), 'on': args.p_on})
     return client.tasks.complete(**kwargs)
 
 
@@ -345,7 +345,8 @@ def build_parser() -> argparse.ArgumentParser:
     c = g_tasks_commands.add_parser('complete', parents=[common], help='Complete a task; a repeating one moves to its next date', description='Complete a task; a repeating one moves to its next date', usage='%(prog)s ID [options]', epilog=RUNTIME.command_epilog(['codapact-waymark tasks complete ID', 'codapact-waymark tasks complete ID --dry-run']), formatter_class=RAW)
     c.add_argument('p_id', metavar='ID', nargs='?', default=argparse.SUPPRESS)
     c.add_argument('--id', dest='p_id', default=argparse.SUPPRESS, metavar='ID', help='same as ID')
-    c.set_defaults(handler=_run_tasks_complete, flags={'id': '--id'}, meta={'read_only': False, 'destructive': False, 'paginated': False, 'deprecated': False, 'operation': 'complete_task'})
+    c.add_argument('--on', dest='p_on', metavar='ON', help="The day it was done, today or earlier in the account's time zone. A repeating task goes on from there.")
+    c.set_defaults(handler=_run_tasks_complete, flags={'id': '--id', 'body.on': '--on'}, meta={'read_only': False, 'destructive': False, 'paginated': False, 'deprecated': False, 'operation': 'complete_task'})
     c = g_tasks_commands.add_parser('reopen', parents=[common], help='Reopen a completed task', description='Reopen a completed task', usage='%(prog)s ID [options]', epilog=RUNTIME.command_epilog(['codapact-waymark tasks reopen ID', 'codapact-waymark tasks reopen ID --dry-run']), formatter_class=RAW)
     c.add_argument('p_id', metavar='ID', nargs='?', default=argparse.SUPPRESS)
     c.add_argument('--id', dest='p_id', default=argparse.SUPPRESS, metavar='ID', help='same as ID')
