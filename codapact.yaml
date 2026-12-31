@@ -2,7 +2,7 @@ version: 1
 source:
   type: openapi
   path: openapi.json
-  upstream: https://raw.githubusercontent.com/mikejhill/waymark/main/docs/openapi.json   # codapact sync / sync --check
+  upstream: https://github.com/mikejhill/waymark/releases/latest/download/openapi.json   # codapact sync / sync --check
   patch:
     # The document names only a path, because every server has its own address. A placeholder
     # host makes `auth login` ask for it, and lets --dry-run work without one.
@@ -17,7 +17,7 @@ cli:
     token:
       docs: >-
         In Waymark, open Settings > Integrations and make a token. Choose Read Only unless
-        you want to change tasks. It is shown once.
+        you want to change tasks. It is shown once, with the commands that set up this tool.
       check: getUser   # doctor's signed-in call
       labels: {secret: Token}
   skill:   # agent skill shipped in the package: codapact-waymark skill install --dir DIR
@@ -40,8 +40,9 @@ readme:
   sections:
     - title: Your server
       body: |
-        Waymark runs on your own server, so say where. `auth login` asks for the address and
-        saves it with the token; without a saved login, set it yourself:
+        Waymark runs on your own server, so say where. When you make a token, Waymark shows the
+        commands for your server: they accept its certificate, save its address with the token,
+        and install the agent skill. Without a saved login, set the address yourself:
 
         ```console
         WAYMARK_BASE_URL=https://tasks.example.com/api/v1
@@ -50,6 +51,10 @@ readme:
 
         The address ends in `/api/v1`. For a server on your own computer or a private
         network address, also set `WAYMARK_ALLOW_PRIVATE=1`.
+
+        In [Home Assistant](https://github.com/mikejhill/waymark/blob/main/docs/home-assistant.md#scripts-and-agents),
+        first give the app's API port a number. A Waymark token opens Waymark only, so never use
+        one of Home Assistant's own.
 
         A server that made its own certificate is not trusted at first. On a terminal, a
         command shows the certificate's fingerprint and asks whether to trust it. Compare it
