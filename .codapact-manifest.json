@@ -1,10 +1,10 @@
 {
-  "config_sha256": "de2c295cb748e5cc9bf7672743aba7bff634476b79412fe691b924ebd4c03cf4",
+  "config_sha256": "60b576672f67286d63126d93beb5e5be59fe6395c4ddcca49f6f4152987e59d1",
   "files": {
-    "README.md": "9128d9930e4ae127c62719756722b0ebf0e37178c791247c9940f4ff2bb43426"
+    "README.md": "f4522f2f5cf9a61a10e676a6638bc4f5e5ad5abd1010eba21158f11c4a037cad"
   },
-  "generated_at": "2026-12-31T17:42:52Z",
-  "generator": "codapact/0.26.0",
+  "generated_at": "2026-12-31T19:40:12Z",
+  "generator": "codapact/0.27.0",
   "source": {
     "location": "openapi.json",
     "sha256": "9931290cb8c0e565c3bb86f9a94008c6023b73d8e7ca9cb146fb1e5ce83fca7e",

@@ -40,40 +40,37 @@ readme:
     - title: Your server
       body: |
         Waymark runs on your own server, so say where. When you make a token, Waymark shows the
-        commands for your server: they accept its certificate, save its address with the token,
-        and install the agent skill. Without a saved login, set the address yourself:
+        command for your server:
+
+        ```console
+        codapact-waymark --base-url https://tasks.example.com/api/v1 auth login
+        ```
+
+        Run it yourself, on a terminal. It asks whether to connect to a server on your own network,
+        and whether to trust a certificate that the server made, then for the token, and tries it.
+        It remembers each answer, for that server only, so agents and scripts can use it after that.
+        Compare the certificate's fingerprint with the one Waymark shows beside the new token.
+
+        Without a saved login, set the address, which ends in `/api/v1`, and the token yourself:
 
         ```console
         WAYMARK_BASE_URL=https://tasks.example.com/api/v1
         WAYMARK_TOKEN=...
         ```
 
-        The address ends in `/api/v1`. A server on your own computer or home network has a
-        private address, which this tool uses only once you allow that server: on a terminal it
-        asks, and remembers a yes. For a script or an agent, allow it beforehand:
+        Where no person can answer, allow the server and its certificate beforehand:
 
         ```console
         codapact-waymark trust allow-private https://tasks.home.arpa:8443
+        codapact-waymark trust add tasks.home.arpa:8443 FINGERPRINT
         ```
+
+        When the server has a new certificate, any command on a terminal shows both fingerprints
+        and asks whether to replace the old one.
 
         In [Home Assistant](https://github.com/mikejhill/waymark/blob/main/docs/home-assistant.md#scripts-and-agents),
         first give the app's API port a number. A Waymark token opens Waymark only, so never use
         one of Home Assistant's own.
-
-        A server that made its own certificate is not trusted at first. On a terminal, a
-        command shows the certificate's fingerprint and asks whether to trust it. Compare it
-        with the server's own, printed there by:
-
-        ```console
-        openssl x509 -in tls/waymark.crt -noout -fingerprint -sha256
-        ```
-
-        After a yes, this tool trusts exactly that certificate for that server and does not
-        ask again. For a script, accept it beforehand:
-
-        ```console
-        codapact-waymark trust add tasks.example.com FINGERPRINT
-        ```
 
         Certificates your computer already trusts need none of this; see
         [HTTPS](https://github.com/mikejhill/waymark/blob/main/docs/https.md) in Waymark's
