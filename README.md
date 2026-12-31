@@ -11,7 +11,7 @@ Generated from this exact contract; regenerating it with the same Codapact versi
 | | |
 | --- | --- |
 | API | [Waymark](https://github.com/mikejhill/waymark/blob/main/docs/api.md) |
-| Contract | OpenAPI [`openapi.json`](https://github.com/mikejhill/codapact-waymark/blob/HEAD/openapi.json), pinned copy of <https://raw.githubusercontent.com/mikejhill/waymark/main/docs/openapi.json> |
+| Contract | OpenAPI [`openapi.json`](https://github.com/mikejhill/codapact-waymark/blob/HEAD/openapi.json), pinned copy of <https://github.com/mikejhill/waymark/releases/latest/download/openapi.json> |
 | Version | `1.0.1` |
 | SHA-256 | `4fe3f0c502daba5c532546853a53d636d984c8ff50bbbce4926ffaa43615955d` |
 | Generator | [Codapact](https://github.com/mikejhill/codapact) `0.24.0` |
@@ -37,7 +37,7 @@ Requires Python 3.13 or newer.
 
 Save once in the OS keyring with `uvx codapact-waymark auth login`, or set per shell:
 
-- `token`: `WAYMARK_TOKEN`. In Waymark, open Settings > Integrations and make a token. Choose Read Only unless you want to change tasks. It is shown once.
+- `token`: `WAYMARK_TOKEN`. In Waymark, open Settings > Integrations and make a token. Choose Read Only unless you want to change tasks. It is shown once, with the commands that set up this tool.
 
 `<VAR>_COMMAND` runs a command that prints the secret (e.g. a password manager). `uvx codapact-waymark doctor` checks settings, credentials, connectivity, and the login.
 
@@ -74,8 +74,9 @@ Rerun after an update to refresh it; a copy with local edits needs `--force`.
 
 ## Your server
 
-Waymark runs on your own server, so say where. `auth login` asks for the address and
-saves it with the token; without a saved login, set it yourself:
+Waymark runs on your own server, so say where. When you make a token, Waymark shows the
+commands for your server: they accept its certificate, save its address with the token,
+and install the agent skill. Without a saved login, set the address yourself:
 
 ```console
 WAYMARK_BASE_URL=https://tasks.example.com/api/v1
@@ -84,6 +85,10 @@ WAYMARK_TOKEN=...
 
 The address ends in `/api/v1`. For a server on your own computer or a private
 network address, also set `WAYMARK_ALLOW_PRIVATE=1`.
+
+In [Home Assistant](https://github.com/mikejhill/waymark/blob/main/docs/home-assistant.md#scripts-and-agents),
+first give the app's API port a number. A Waymark token opens Waymark only, so never use
+one of Home Assistant's own.
 
 A server that made its own certificate is not trusted at first. On a terminal, a
 command shows the certificate's fingerprint and asks whether to trust it. Compare it
