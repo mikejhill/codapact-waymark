@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/mikejhill/codapact-waymark/compare/v0.3.0...v0.4.0) (2026-12-31)
+
+
+### Features
+
+* update to the API of Waymark 1.20.0 ([#12](https://github.com/mikejhill/codapact-waymark/issues/12)) ([bc06a7c](https://github.com/mikejhill/codapact-waymark/commit/bc06a7c9336eb4a0123b31110957d6e23d66ea09))
+
 ## [0.3.0](https://github.com/mikejhill/codapact-waymark/compare/v0.2.0...v0.3.0) (2026-12-31)
 
 
