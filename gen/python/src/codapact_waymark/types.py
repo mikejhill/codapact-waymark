@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from typing import Literal, NotRequired, TypedDict
 
-__all__ = ['AddCommentBody', 'AddLabelBody', 'AddProjectBody', 'AddSectionBody', 'AddTaskBody', 'AddTaskBodyPriority', 'Comment', 'CommentAttachmentsItem', 'EditCommentBody', 'EditProjectBody', 'EditSectionBody', 'EditTaskBody', 'EditTaskBodyPriority', 'Error', 'ErrorError', 'Label', 'ListCommentsResponse', 'ListLabelsResponse', 'ListProjectsResponse', 'ListSectionsResponse', 'ListTasksResponse', 'ListTasksStatus', 'Project', 'Section', 'Task', 'TaskDue', 'TaskPriority', 'User']
+__all__ = ['AddCommentBody', 'AddLabelBody', 'AddProjectBody', 'AddSectionBody', 'AddTaskBody', 'AddTaskBodyPriority', 'Comment', 'CommentAttachmentsItem', 'CompleteTaskBody', 'EditCommentBody', 'EditProjectBody', 'EditSectionBody', 'EditTaskBody', 'EditTaskBodyPriority', 'Error', 'ErrorError', 'Label', 'ListCommentsResponse', 'ListLabelsResponse', 'ListProjectsResponse', 'ListSectionsResponse', 'ListTasksResponse', 'ListTasksStatus', 'Project', 'Section', 'Task', 'TaskDue', 'TaskPriority', 'User']
 
 AddCommentBody = TypedDict(
     'AddCommentBody',
@@ -83,6 +83,13 @@ CommentAttachmentsItem = TypedDict(
     'name': "str",
     'type': "str",
     'size': "int",
+    },
+)
+
+CompleteTaskBody = TypedDict(
+    'CompleteTaskBody',
+    {
+    'on': NotRequired["str"],
     },
 )
 

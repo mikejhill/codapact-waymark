@@ -528,9 +528,15 @@
               "location": "path",
               "param": "id",
               "wire_name": "id"
+            },
+            {
+              "location": "body",
+              "param": "body",
+              "wire_name": "body"
             }
           ],
           "path": "/tasks/{id}/complete",
+          "request_media_type": "application/json",
           "responses": [
             {
               "outcome": "result",
@@ -564,6 +570,14 @@
           "type": {
             "kind": "primitive",
             "scalar": "string"
+          }
+        },
+        {
+          "name": "body",
+          "required": false,
+          "type": {
+            "kind": "ref",
+            "name": "CompleteTaskBody"
           }
         }
       ],
@@ -2437,6 +2451,25 @@
       "closed": true,
       "fields": [
         {
+          "docs": "The day it was done, today or earlier in the account's time zone. A repeating task goes on from there.",
+          "name": "on",
+          "required": false,
+          "type": {
+            "constraints": {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "CompleteTaskBody"
+    },
+    {
+      "closed": true,
+      "fields": [
+        {
           "name": "body",
           "type": {
             "constraints": {
@@ -3429,5 +3462,5 @@
       "name": "User"
     }
   ],
-  "version": "1.0.1"
+  "version": "1.20.0"
 }

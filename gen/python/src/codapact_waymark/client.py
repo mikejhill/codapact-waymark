@@ -163,9 +163,9 @@ class _TasksResource:
         """Change or move a task; fields left out stay as they are"""
         return cast('_t.Task', self._runtime.call('edit_task', call_args({'id': id}, {'body': {'title': title, 'description': description, 'priority': priority, 'labels': labels, 'due': due, 'deadline': deadline, 'duration_minutes': duration_minutes, 'assignee_id': assignee_id, 'project_id': project_id, 'section_id': section_id, 'parent_id': parent_id}})))
 
-    def complete(self, *, id: str) -> _t.Task:
+    def complete(self, *, id: str, on: str | Unset = UNSET) -> _t.Task:
         """Complete a task; a repeating one moves to its next date"""
-        return cast('_t.Task', self._runtime.call('complete_task', call_args({'id': id})))
+        return cast('_t.Task', self._runtime.call('complete_task', call_args({'id': id}, {'body': {'on': on}})))
 
     def reopen(self, *, id: str) -> _t.Task:
         """Reopen a completed task"""
