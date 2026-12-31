@@ -48,8 +48,13 @@ readme:
         WAYMARK_TOKEN=...
         ```
 
-        The address ends in `/api/v1`. For a server on your own computer or a private
-        network address, also set `WAYMARK_ALLOW_PRIVATE=1`.
+        The address ends in `/api/v1`. A server on your own computer or home network has a
+        private address, which this tool uses only once you allow that server: on a terminal it
+        asks, and remembers a yes. For a script or an agent, allow it beforehand:
+
+        ```console
+        codapact-waymark trust allow-private https://tasks.home.arpa:8443
+        ```
 
         In [Home Assistant](https://github.com/mikejhill/waymark/blob/main/docs/home-assistant.md#scripts-and-agents),
         first give the app's API port a number. A Waymark token opens Waymark only, so never use
