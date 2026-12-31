@@ -1,8 +1,7 @@
 version: 1
 source:
   type: openapi
-  path: openapi.json
-  upstream: https://github.com/mikejhill/waymark/releases/latest/download/openapi.json   # codapact sync / sync --check
+  path: openapi.json   # .github/workflows/upstream.yml replaces it when a Waymark release changes the API
   patch:
     # The document names only a path, because every server has its own address. A placeholder
     # host makes `auth login` ask for it, and lets --dry-run work without one.

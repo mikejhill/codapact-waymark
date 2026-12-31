@@ -1,7 +1,7 @@
 {
-  "config_sha256": "aa3a151fe08cd4539c93c4bd03e5812ae25ac0184ae08a51046cb7ca2b41fb8a",
+  "config_sha256": "cac138c7176f670cd9c7639d86ebac7cb5f52b6b436e905ea51799ba81ff467b",
   "files": {
-    "README.md": "c2789d11aa0f487aa992bc245e76b9e446dc55c01ce6380ed0428cdd22496309",
+    "README.md": "87b19064f1f474d6bb47cabfa38223d27ab416c3246f8d10164238a895797afa",
     "pyproject.toml": "296f66c4231571c9b5f563fd5a8cc559792cd50a239847b92e7929391a1db9db",
     "src/codapact_waymark/__init__.py": "428f1897ce2299d3575c699e990f914e754086e3072572d712c5e8330eb2307c",
     "src/codapact_waymark/__main__.py": "c66f72e21443a96f151e35aebc1c0711090aaf3eff12540bb4e3f67c2f06bc1c",
@@ -14,13 +14,12 @@
     "tests/e2e.json": "4e463bf6daaf3b0185a8672a09785473454d670e6089f915a85471440b211dcf",
     "tests/test_e2e.py": "b530d1e92b4306905a79e9fa4fd430d365ac517b67362e0f68303bbd707ae8c8"
   },
-  "generated_at": "2026-12-31T15:05:23Z",
+  "generated_at": "2026-12-31T16:00:28Z",
   "generator": "codapact/0.24.0",
   "source": {
     "location": "openapi.json",
     "sha256": "4fe3f0c502daba5c532546853a53d636d984c8ff50bbbce4926ffaa43615955d",
-    "type": "openapi",
-    "upstream": "https://github.com/mikejhill/waymark/releases/latest/download/openapi.json"
+    "type": "openapi"
   },
   "version": 1
 }
