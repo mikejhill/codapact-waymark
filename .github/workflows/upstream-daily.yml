@@ -1,0 +1,19 @@
+name: Follow the Waymark API, daily
+# A backup for the word that Waymark sends at each release. It is a workflow of its own because
+# GitHub turns one with a schedule off after 60 days without activity in the repository, and
+# upstream.yml has to go on answering releases.
+on:
+  schedule:
+    - cron: '17 9 * * *'
+permissions: {}
+jobs:
+  start:
+    name: Start the comparison
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write # start upstream.yml
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run upstream.yml --repo "$GITHUB_REPOSITORY" --ref main
