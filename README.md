@@ -78,12 +78,13 @@ Waymark runs on your own server, so say where. When you make a token, Waymark sh
 command for your server:
 
 ```console
-codapact-waymark --base-url https://tasks.example.com/api/v1 auth login
+uvx codapact-waymark --base-url https://tasks.example.com/api/v1 auth login
 ```
 
 Run it yourself, on a terminal. It asks whether to connect to a server on your own network,
-and whether to trust a certificate that the server made, then for the token, and tries it.
-It remembers each answer, for that server only, so agents and scripts can use it after that.
+and whether to trust a certificate that the server made, then for the token, and tries it:
+`"verified": true` says that it works. It remembers each yes, for that server only, so agents
+and scripts can use it after that.
 Compare the certificate's fingerprint with the one Waymark shows beside the new token.
 
 Without a saved login, set the address, which ends in `/api/v1`, and the token yourself:
@@ -96,12 +97,12 @@ WAYMARK_TOKEN=...
 Where no person can answer, allow the server and its certificate beforehand:
 
 ```console
-codapact-waymark trust allow-private https://tasks.home.arpa:8443
-codapact-waymark trust add tasks.home.arpa:8443 FINGERPRINT
+uvx codapact-waymark trust allow-private https://tasks.home.arpa:8443
+uvx codapact-waymark trust add tasks.home.arpa:8443 FINGERPRINT
 ```
 
-When the server has a new certificate, any command on a terminal shows both fingerprints
-and asks whether to replace the old one.
+When the server has made a new certificate, `trust add tasks.home.arpa:8443`, without a
+fingerprint and on a terminal, shows both and asks whether to replace the old one.
 
 In [Home Assistant](https://github.com/mikejhill/waymark/blob/main/docs/home-assistant.md#scripts-and-agents),
 first give the app's API port a number. A Waymark token opens Waymark only, so never use
