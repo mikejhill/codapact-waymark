@@ -1,15 +1,14 @@
 {
-  "config_sha256": "aa3a151fe08cd4539c93c4bd03e5812ae25ac0184ae08a51046cb7ca2b41fb8a",
+  "config_sha256": "cac138c7176f670cd9c7639d86ebac7cb5f52b6b436e905ea51799ba81ff467b",
   "files": {
-    "README.md": "c89fdc73e774d8318fbc809b2f494d70ddc3d31bd90fcd15b2d3f22235295985"
+    "README.md": "58b774953c31c2e92d6291cd75874cadfaebdfee0c8562d66065017481ffff46"
   },
-  "generated_at": "2026-12-31T15:05:23Z",
+  "generated_at": "2026-12-31T16:00:28Z",
   "generator": "codapact/0.24.0",
   "source": {
     "location": "openapi.json",
     "sha256": "4fe3f0c502daba5c532546853a53d636d984c8ff50bbbce4926ffaa43615955d",
-    "type": "openapi",
-    "upstream": "https://github.com/mikejhill/waymark/releases/latest/download/openapi.json"
+    "type": "openapi"
   },
   "version": 1
 }
