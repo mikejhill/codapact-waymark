@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/mikejhill/codapact-waymark/compare/v0.4.0...v0.5.0) (2026-12-31)
+
+
+### Features
+
+* remember a server on the home network once it is allowed ([#15](https://github.com/mikejhill/codapact-waymark/issues/15)) ([94b1e7b](https://github.com/mikejhill/codapact-waymark/commit/94b1e7bc8537c514b96cffc2261fdd99f9a9bead))
+
 ## [0.4.0](https://github.com/mikejhill/codapact-waymark/compare/v0.3.0...v0.4.0) (2026-12-31)
 
 
