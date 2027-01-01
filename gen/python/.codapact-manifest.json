@@ -1,21 +1,22 @@
 {
-  "config_sha256": "d86ac37abc063ccca07e8729aba01b58bd7ee60528f9837f224c33ccfd2e8b41",
+  "config_sha256": "aa47e65c08119921c2b409351d0606289889a8cd3d315c09ca81bc51e0dcb66b",
   "files": {
-    "README.md": "c6acdfc67cde769befcb77bad22772b8ba2425a83f73cc4f01124368c93e3f4b",
+    "README.md": "c9c1a355a798fd485e97fd6b4d15841577cfe5ff79c4196b23a810c9fbe7b39d",
     "pyproject.toml": "1ca9254a5ce58d93dd65bf3299ffd8074bb060783fc1b46db708d8592e01d93c",
     "src/codapact_waymark/__init__.py": "428f1897ce2299d3575c699e990f914e754086e3072572d712c5e8330eb2307c",
     "src/codapact_waymark/__main__.py": "c66f72e21443a96f151e35aebc1c0711090aaf3eff12540bb4e3f67c2f06bc1c",
     "src/codapact_waymark/_model.json": "b40b9fe2289b5fefd07b7e0fdcf26fb2c6b8fe7c6fe49d53ed40aedb4bd6011b",
-    "src/codapact_waymark/cli.py": "4bdda82d72fff87100b7ac98ab365b56f1692f384c2b8699d31a7a370361ddd4",
+    "src/codapact_waymark/cli.py": "c9780b537c07512a408bacb4bda150a2e961f003a0e68991450668fdf2470726",
     "src/codapact_waymark/client.py": "979c5bc6828b1141ef8553db7bcf8e6d504c3dab7c56072757b656bdc929b05c",
     "src/codapact_waymark/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/codapact_waymark/saving.py": "d4ca16021ecd08117a2d2693ddb561674ba12b40f6fec4d68e884eab1c89b861",
     "src/codapact_waymark/skill/SKILL.md": "816a4eb6805463f267a8c39140c81a1de919ec71d87bfd0398a5fe6a7e20f576",
     "src/codapact_waymark/tips.py": "3f4064e994638f6ca80fc42cfd6c46f6647a6175fa0b99364ce6aa2d48e2ef87",
     "src/codapact_waymark/types.py": "5a0e99b4e86d2acebc187ae0e07811536fd173b4a9172f6cf9cb22f2508619a3",
     "tests/e2e.json": "4c73dcea0b71f866fadff1b6262889e71efb01dad828f05c6372b9f320b9207f",
     "tests/test_e2e.py": "b530d1e92b4306905a79e9fa4fd430d365ac517b67362e0f68303bbd707ae8c8"
   },
-  "generated_at": "2027-01-01T09:06:30Z",
+  "generated_at": "2027-01-01T09:11:30Z",
   "generator": "codapact/0.27.1",
   "source": {
     "location": "openapi.json",
