@@ -82,7 +82,7 @@ jobs:
           }
           password=$(openssl rand -hex 16)
           call /api/setup "{\"name\":\"CI\",\"password\":\"$password\"}" > /dev/null
-          token=$(call /api/tokens '{"name":"CI","access":"write"}' | jq -er .secret)
+          token=$(call /api/tokens '{"name":"CI","scopes":["tasks:read","tasks:write","projects:read"]}' | jq -er .secret)
           echo "::add-mask::$token"
           echo "$token" > "$RUNNER_TEMP/token"
       - name: Trust the server and sign in, as Waymark's settings say to
