@@ -49,6 +49,7 @@ uvx codapact-waymark tasks list --query 'today | overdue' --pick title,due
 uvx codapact-waymark tasks list --all -o jsonl
 uvx codapact-waymark tasks edit TASK_ID --due 'friday 9am' --clear-deadline
 uvx codapact-waymark tasks complete TASK_ID
+uvx codapact-waymark --save photo.png files get ATTACHMENT_ID
 uvx codapact-waymark --read-only projects list -o table
 uvx codapact-waymark describe --brief   # every command, for scripts and agents
 ```

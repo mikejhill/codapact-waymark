@@ -12,7 +12,7 @@ from codapact.runtime.cli import CliRuntime, compact, integer
 from .client import Client
 from .client import _model as _api_model
 
-RUNTIME = CliRuntime(program='codapact-waymark', env_prefix='WAYMARK', version='0.1.0', distribution='codapact-waymark', api_name='Waymark API', api_version='1.28.0', model=_api_model, auth_plugin='', auth_config={'token': {'docs': 'In Waymark, open Settings > Integrations and make a token. Choose Read Only unless you want to change tasks. It is shown once, with the commands that set up this tool.', 'check': 'get_user', 'labels': {'secret': 'Token'}}}, extensions=('codapact_waymark.tips:extension',), skill='codapact_waymark')
+RUNTIME = CliRuntime(program='codapact-waymark', env_prefix='WAYMARK', version='0.1.0', distribution='codapact-waymark', api_name='Waymark API', api_version='1.28.0', model=_api_model, auth_plugin='', auth_config={'token': {'docs': 'In Waymark, open Settings > Integrations and make a token. Choose Read Only unless you want to change tasks. It is shown once, with the commands that set up this tool.', 'check': 'get_user', 'labels': {'secret': 'Token'}}}, extensions=('codapact_waymark.tips:extension', 'codapact_waymark.saving:extension'), skill='codapact_waymark')
 RAW = argparse.RawDescriptionHelpFormatter
 
 
