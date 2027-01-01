@@ -22,7 +22,7 @@
       "run": [
         "comments",
         "add",
-        "--body",
+        "--task-id",
         "sample"
       ]
     },
@@ -53,6 +53,20 @@
         "sample",
         "--body",
         "sample"
+      ]
+    },
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "POST",
+      "name": "files add",
+      "path": "/files$",
+      "run": [
+        "files",
+        "add",
+        "--file",
+        "c2FtcGxl"
       ]
     },
     {
@@ -356,6 +370,10 @@
     [
       "comments",
       "edit"
+    ],
+    [
+      "files",
+      "add"
     ],
     [
       "files",
