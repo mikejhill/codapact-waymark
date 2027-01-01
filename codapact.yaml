@@ -19,6 +19,7 @@ cli:
         you want to change tasks. It is shown once, with the commands that set up this tool.
       check: getUser   # doctor's signed-in call
       labels: {secret: Token}
+  extensions: ["codapact_waymark.tips:extension"]   # tips.py: advice for agents, shown by `describe`
   skill:   # agent skill shipped in the package: codapact-waymark skill install --dir DIR
     api_name: Waymark
     description: >-
@@ -84,6 +85,6 @@ e2e:
     - {name: tasks due today, run: [-o, json, tasks, list, --query, today], auth: required}
     - {name: anonymous call is an auth error, run: [user, get], auth: none, expect: {exit: 3}}
 targets:
-  - {name: python, output: gen/python, options: {package: codapact_waymark, distribution: codapact-waymark}}
+  - {name: python, output: gen/python, options: {package: codapact_waymark, distribution: codapact-waymark, include: {tips.py: tips.py}}}
   - {name: python-cli, output: gen/python}
   - {name: python-readme, output: .}
