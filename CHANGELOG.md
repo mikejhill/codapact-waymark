@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.0](https://github.com/mikejhill/codapact-waymark/compare/v0.11.0...v0.12.0) (2027-01-01)
+
+
+### Features
+
+* take paths in files add, and tell agents how to add files ([#33](https://github.com/mikejhill/codapact-waymark/issues/33)) ([448dd6f](https://github.com/mikejhill/codapact-waymark/commit/448dd6f8ae27d6654cddac72abc75f0802683cd0))
+
 ## [0.11.0](https://github.com/mikejhill/codapact-waymark/compare/v0.10.0...v0.11.0) (2027-01-01)
 
 
