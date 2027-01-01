@@ -37,8 +37,13 @@ class _Save:
         if self._target is None or not isinstance(result, bytes):
             return result
         try:
-            with self._target.open("xb") as file:
-                file.write(result)
+            file = self._target.open("xb")  # never over a file that came meanwhile
+            try:
+                with file:
+                    file.write(result)
+            except BaseException:
+                self._target.unlink(missing_ok=True)  # no half a file under that name
+                raise
         except OSError as error:
             raise CodapactError(f"could not write {self._target}: {error.strerror}") from error
         return {"saved": str(self._target.absolute()), "size": len(result)}
@@ -46,6 +51,9 @@ class _Save:
 
 class Saving:
     """Adds `--save FILE`."""
+
+    def __init__(self, runtime: Any) -> None:
+        self._runtime = runtime
 
     def add_options(self, group: Any, hidden: bool) -> None:
         """The option."""
@@ -60,7 +68,7 @@ class Saving:
         """Save what this call gets; a model that calls through MCP cannot write files."""
         if getattr(args, "builtin", None) == "mcp":
             return ()
-        raw = getattr(args, "output", None) == "raw"
+        raw = self._runtime.output_format(args) == "raw"
         dry = bool(getattr(args, "dry_run", False))
         return (_Save(getattr(args, "save", None), needs_target=not raw and not dry),)
 
@@ -72,6 +80,6 @@ class Saving:
         )
 
 
-def extension(_runtime: Any) -> Saving:
-    """Make the extension, which needs nothing from the runtime."""
-    return Saving()
+def extension(runtime: Any) -> Saving:
+    """Make the extension."""
+    return Saving(runtime)
