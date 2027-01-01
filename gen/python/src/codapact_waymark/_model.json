@@ -147,7 +147,7 @@
       },
       "params": [
         {
-          "docs": "A query as in the app, such as `(today | overdue) & @home`",
+          "docs": "A query as in the app, such as `(today | overdue) & #Home & !@errand`. Combine with `&`, `|`, `!`, and brackets. Dates: `today`, `overdue`, `no date`, `recurring`, `date: friday`, `date before: 2027-03-01`, `date after: yesterday` (both leave out the day itself), `deadline before: 2027-03-01`, `no deadline`, `created after: yesterday`; `next 7 days` is today and the 6 days after it, and what is overdue. Places: `#Project`, `##Project` with the projects inside it, `/Section`. Labels: `@label`, `no labels`. Names may hold `*` for any text. Priority: `p1` is the most urgent, to `p4` for none. People: `+Name`, `+me`, `unassigned`. Text: `search: word` looks in titles, descriptions, and comments, not in the names of projects or sections. Others: `subtask`, `focus`",
           "name": "query",
           "required": false,
           "type": {
@@ -210,7 +210,7 @@
           }
         },
         {
-          "docs": "The `nextCursor` of the page before",
+          "docs": "Where the page before said the next one starts",
           "name": "cursor",
           "required": false,
           "type": {
@@ -735,7 +735,7 @@
           }
         },
         {
-          "docs": "The `nextCursor` of the page before",
+          "docs": "Where the page before said the next one starts",
           "name": "cursor",
           "required": false,
           "type": {
@@ -752,7 +752,7 @@
         "kind": "ref",
         "name": "ListProjectsResponse"
       },
-      "summary": "List projects, oldest first",
+      "summary": "List projects, oldest first, each with its number of open tasks (sub-tasks not counted)",
       "tags": [
         "projects"
       ]
@@ -1132,7 +1132,7 @@
           }
         },
         {
-          "docs": "The `nextCursor` of the page before",
+          "docs": "Where the page before said the next one starts",
           "name": "cursor",
           "required": false,
           "type": {
@@ -1443,7 +1443,7 @@
           }
         },
         {
-          "docs": "The `nextCursor` of the page before",
+          "docs": "Where the page before said the next one starts",
           "name": "cursor",
           "required": false,
           "type": {
@@ -1711,7 +1711,7 @@
           }
         },
         {
-          "docs": "The `nextCursor` of the page before",
+          "docs": "Where the page before said the next one starts",
           "name": "cursor",
           "required": false,
           "type": {
@@ -1728,7 +1728,7 @@
         "kind": "ref",
         "name": "ListCommentsResponse"
       },
-      "summary": "List comments, oldest first",
+      "summary": "List comments, oldest first: every one you can see, or those of one task or project",
       "tags": [
         "comments"
       ]
@@ -2141,7 +2141,7 @@
           }
         },
         {
-          "docs": "Notes",
+          "docs": "The text under the title, in Markdown; replaces what was there. To add a remark, add a comment",
           "name": "description",
           "required": false,
           "type": {
@@ -2162,7 +2162,7 @@
           }
         },
         {
-          "docs": "Every label it has, without @; replaces the rest",
+          "docs": "Every label it has, without @; replaces the rest. A new name makes a new label",
           "name": "labels",
           "required": false,
           "type": {
@@ -2181,7 +2181,7 @@
           }
         },
         {
-          "docs": "A date in words, such as `every monday 9am`",
+          "docs": "A date in words: `tomorrow 9am`, `2027-03-01`, `next friday`, `every 1st 9am`, `every 3 months`, `every mon starting mar 1`. Counted from today in the account's time zone; a repeating one begins at the next day that fits, which may be today, unless it says when. Null clears it",
           "name": "due",
           "required": false,
           "type": {
@@ -2229,7 +2229,7 @@
           "wire_name": "durationMinutes"
         },
         {
-          "docs": "Who does it, in a shared project",
+          "docs": "Who does it: one of the `members` of its project",
           "name": "assignee_id",
           "required": false,
           "type": {
@@ -2260,6 +2260,7 @@
           "wire_name": "projectId"
         },
         {
+          "docs": "The section to put it in, which also sets its project",
           "name": "section_id",
           "required": false,
           "type": {
@@ -2276,7 +2277,7 @@
           "wire_name": "sectionId"
         },
         {
-          "docs": "The task it is a sub-task of",
+          "docs": "The task to make it a sub-task of, which also sets its project and section",
           "name": "parent_id",
           "required": false,
           "type": {
@@ -2376,6 +2377,18 @@
             "kind": "nullable"
           },
           "wire_name": "authorId"
+        },
+        {
+          "docs": "Null when that person no longer shares the project",
+          "name": "author_name",
+          "type": {
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "authorName"
         },
         {
           "name": "body",
@@ -2576,7 +2589,7 @@
           }
         },
         {
-          "docs": "Notes",
+          "docs": "The text under the title, in Markdown; replaces what was there. To add a remark, add a comment",
           "name": "description",
           "required": false,
           "type": {
@@ -2597,7 +2610,7 @@
           }
         },
         {
-          "docs": "Every label it has, without @; replaces the rest",
+          "docs": "Every label it has, without @; replaces the rest. A new name makes a new label",
           "name": "labels",
           "required": false,
           "type": {
@@ -2616,7 +2629,7 @@
           }
         },
         {
-          "docs": "A date in words, such as `every monday 9am`",
+          "docs": "A date in words: `tomorrow 9am`, `2027-03-01`, `next friday`, `every 1st 9am`, `every 3 months`, `every mon starting mar 1`. Counted from today in the account's time zone; a repeating one begins at the next day that fits, which may be today, unless it says when. Null clears it",
           "name": "due",
           "required": false,
           "type": {
@@ -2664,7 +2677,7 @@
           "wire_name": "durationMinutes"
         },
         {
-          "docs": "Who does it, in a shared project",
+          "docs": "Who does it: one of the `members` of its project",
           "name": "assignee_id",
           "required": false,
           "type": {
@@ -2695,6 +2708,7 @@
           "wire_name": "projectId"
         },
         {
+          "docs": "The section to put it in, which also sets its project",
           "name": "section_id",
           "required": false,
           "type": {
@@ -2711,7 +2725,7 @@
           "wire_name": "sectionId"
         },
         {
-          "docs": "The task it is a sub-task of",
+          "docs": "The task to make it a sub-task of, which also sets its project and section",
           "name": "parent_id",
           "required": false,
           "type": {
@@ -2726,6 +2740,46 @@
             "kind": "nullable"
           },
           "wire_name": "parentId"
+        },
+        {
+          "docs": "Labels to add to those it has, without @. A new name makes a new label. Not together with `labels`",
+          "name": "add_labels",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_items": 50
+            },
+            "item": {
+              "constraints": {
+                "max_length": 60,
+                "min_length": 1
+              },
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "list"
+          },
+          "wire_name": "addLabels"
+        },
+        {
+          "docs": "Labels to take off, without @; the rest stay. Not together with `labels`",
+          "name": "remove_labels",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_items": 50
+            },
+            "item": {
+              "constraints": {
+                "max_length": 60,
+                "min_length": 1
+              },
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "list"
+          },
+          "wire_name": "removeLabels"
         }
       ],
       "kind": "record",
@@ -3087,6 +3141,30 @@
           }
         },
         {
+          "docs": "How many open tasks it has, without their sub-tasks; none once it is archived",
+          "name": "open_tasks",
+          "type": {
+            "constraints": {
+              "maximum": 9007199254740991.0,
+              "minimum": -9007199254740991.0
+            },
+            "kind": "primitive",
+            "scalar": "integer"
+          },
+          "wire_name": "openTasks"
+        },
+        {
+          "docs": "Who shares it, whose `id` can be a task's `assigneeId`; empty when it is not shared",
+          "name": "members",
+          "type": {
+            "item": {
+              "kind": "ref",
+              "name": "ProjectMembersItem"
+            },
+            "kind": "list"
+          }
+        },
+        {
           "name": "created_at",
           "type": {
             "format": "date-time",
@@ -3107,6 +3185,30 @@
       ],
       "kind": "record",
       "name": "Project"
+    },
+    {
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "constraints": {
+              "max_length": 64,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "name",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "ProjectMembersItem"
     },
     {
       "fields": [
@@ -3213,6 +3315,14 @@
           "wire_name": "projectId"
         },
         {
+          "name": "project_name",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          },
+          "wire_name": "projectName"
+        },
+        {
           "name": "section_id",
           "type": {
             "inner": {
@@ -3228,6 +3338,18 @@
           "wire_name": "sectionId"
         },
         {
+          "name": "section_name",
+          "type": {
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "sectionName"
+        },
+        {
+          "docs": "The task it is a sub-task of",
           "name": "parent_id",
           "type": {
             "inner": {
@@ -3243,7 +3365,7 @@
           "wire_name": "parentId"
         },
         {
-          "docs": "1 is the most urgent",
+          "docs": "1 is the most urgent, 4 is none",
           "name": "priority",
           "type": {
             "kind": "ref",
@@ -3283,6 +3405,31 @@
           "wire_name": "assigneeId"
         },
         {
+          "name": "assignee_name",
+          "type": {
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
+          },
+          "wire_name": "assigneeName"
+        },
+        {
+          "docs": "How many comments it has; read them with `taskId`",
+          "name": "comment_count",
+          "type": {
+            "constraints": {
+              "maximum": 9007199254740991.0,
+              "minimum": -9007199254740991.0
+            },
+            "kind": "primitive",
+            "scalar": "integer"
+          },
+          "wire_name": "commentCount"
+        },
+        {
+          "docs": "The day it is planned for",
           "name": "due",
           "type": {
             "inner": {
@@ -3293,6 +3440,7 @@
           }
         },
         {
+          "docs": "The last day it can be done",
           "name": "deadline",
           "type": {
             "inner": {
@@ -3321,6 +3469,7 @@
           "wire_name": "durationMinutes"
         },
         {
+          "docs": "Null while it is open. Completing a repeating task moves `due` to its next date instead, until it has no more",
           "name": "completed_at",
           "type": {
             "inner": {
@@ -3355,6 +3504,7 @@
       "name": "Task"
     },
     {
+      "docs": "The day it is planned for",
       "fields": [
         {
           "name": "date",
@@ -3395,7 +3545,7 @@
       "name": "TaskDue"
     },
     {
-      "docs": "1 is the most urgent",
+      "docs": "1 is the most urgent, 4 is none",
       "kind": "enum",
       "name": "TaskPriority",
       "values": [
@@ -3462,5 +3612,5 @@
       "name": "User"
     }
   ],
-  "version": "1.20.0"
+  "version": "1.25.0"
 }
