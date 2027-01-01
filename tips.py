@@ -7,9 +7,9 @@ from typing import Any
 _TIPS = (
     "Find tasks with `tasks list --query`, which `describe tasks list` explains, rather than "
     "reading all of them. One query can hold several questions: "
-    "`search: plumber | search: boiler`. Where every task is needed, pick fields: "
-    "`--all --pick id,title,project_name,section_name,due,priority`.",
-    "A task names its project and section, and `comment_count` says whether it has comments. "
+    "`search: plumber | search: boiler`. Where every open task is needed, pick fields: "
+    "`--all --pick id,title,project_name,section_name,due,priority`. `--status all` adds the completed ones.",
+    "A task names its project and any section, and `comment_count` says whether it has comments. "
     "What a task waits for is often in them: `comments list --all` reads every comment.",
     "`projects list` counts the open tasks of each project, without sub-tasks.",
     "`tasks add`, `edit`, and `complete` answer with the task as it is afterwards, so it need "
