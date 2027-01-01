@@ -7,12 +7,17 @@ import argparse
 from collections.abc import Sequence
 from typing import Any
 
-from codapact.runtime.cli import CliRuntime, compact, integer
+from codapact.runtime.cli import (
+    CliRuntime,
+    binary_value,
+    compact,
+    integer,
+)
 
 from .client import Client
 from .client import _model as _api_model
 
-RUNTIME = CliRuntime(program='codapact-waymark', env_prefix='WAYMARK', version='0.1.0', distribution='codapact-waymark', api_name='Waymark API', api_version='1.28.0', model=_api_model, auth_plugin='', auth_config={'token': {'docs': 'In Waymark, open Settings > Integrations and make a token. Choose Read Only unless you want to change tasks. It is shown once, with the commands that set up this tool.', 'check': 'get_user', 'labels': {'secret': 'Token'}}}, extensions=('codapact_waymark.tips:extension', 'codapact_waymark.saving:extension'), skill='codapact_waymark')
+RUNTIME = CliRuntime(program='codapact-waymark', env_prefix='WAYMARK', version='0.1.0', distribution='codapact-waymark', api_name='Waymark API', api_version='1.29.0', model=_api_model, auth_plugin='', auth_config={'token': {'docs': 'In Waymark, open Settings > Integrations and make a token. Choose Read Only unless you want to change tasks. It is shown once, with the commands that set up this tool.', 'check': 'get_user', 'labels': {'secret': 'Token'}}}, extensions=('codapact_waymark.tips:extension', 'codapact_waymark.saving:extension'), skill='codapact_waymark')
 RAW = argparse.RawDescriptionHelpFormatter
 
 
@@ -25,7 +30,7 @@ def _run_comments__list(client: Client, args: argparse.Namespace) -> Any:
 
 
 def _run_comments__add(client: Client, args: argparse.Namespace) -> Any:
-    kwargs = compact({'task_id': args.p_task_id, 'project_id': args.p_project_id, 'body': args.p_body})
+    kwargs = compact({'task_id': args.p_task_id, 'project_id': args.p_project_id, 'body': args.p_body, 'attachment_ids': args.p_attachment_ids})
     return client.comments.add(**kwargs)
 
 
@@ -40,6 +45,11 @@ def _run_comments__edit(client: Client, args: argparse.Namespace) -> Any:
     RUNTIME.require(args, 'p_id', 'ID (or --id)')
     kwargs = compact({'id': getattr(args, 'p_id', None), 'body': args.p_body})
     return client.comments.edit(**kwargs)
+
+
+def _run_files__add(client: Client, args: argparse.Namespace) -> Any:
+    kwargs = compact({'file': args.p_file})
+    return client.files.add(**kwargs)
 
 
 def _run_files__get(client: Client, args: argparse.Namespace) -> Any:
@@ -191,11 +201,12 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument('--cursor', dest='p_cursor', metavar='CURSOR', help='Where the page before said the next one starts')
     RUNTIME.add_paging_options(c)
     c.set_defaults(handler=_run_comments__list, flags={'task_id': '--task-id', 'project_id': '--project-id', 'limit': '--limit', 'cursor': '--cursor'}, meta={'read_only': True, 'destructive': False, 'paginated': True, 'deprecated': False, 'operation': 'list_comments'})
-    c = g_comments_commands.add_parser('add', parents=[common], help='Add a comment to a task or a project', description='Add a comment to a task or a project', usage='%(prog)s --body BODY [options]', epilog=RUNTIME.command_epilog(['codapact-waymark comments add --body BODY', 'codapact-waymark comments add --body BODY --dry-run']), formatter_class=RAW)
+    c = g_comments_commands.add_parser('add', parents=[common], help='Add a comment, with or without files, to a task or a project', description='Add a comment, with or without files, to a task or a project', usage='%(prog)s [options]', epilog=RUNTIME.command_epilog(['codapact-waymark comments add --task-id TASK_ID', 'codapact-waymark comments add --task-id TASK_ID --dry-run']), formatter_class=RAW)
     c.add_argument('--task-id', dest='p_task_id', metavar='TASK_ID', help='The task to comment on. Send this or `projectId`')
     c.add_argument('--project-id', dest='p_project_id', metavar='PROJECT_ID', help='The project to comment on. Send this or `taskId`')
-    c.add_argument('--body', dest='p_body', metavar='BODY', required=True)
-    c.set_defaults(handler=_run_comments__add, flags={'body.task_id': '--task-id', 'body.project_id': '--project-id', 'body.body': '--body'}, meta={'read_only': False, 'destructive': False, 'paginated': False, 'deprecated': False, 'operation': 'add_comment'})
+    c.add_argument('--body', dest='p_body', metavar='BODY', help='The text, in Markdown. Only a comment with files can do without')
+    c.add_argument('--attachment-ids', dest='p_attachment_ids', action="append", metavar='ATTACHMENT_IDS', help='The `id` of each file to attach, as `addFile` gave it or as another comment lists it')
+    c.set_defaults(handler=_run_comments__add, flags={'body.task_id': '--task-id', 'body.project_id': '--project-id', 'body.body': '--body', 'body.attachment_ids': '--attachment-ids'}, meta={'read_only': False, 'destructive': False, 'paginated': False, 'deprecated': False, 'operation': 'add_comment', 'requires_one_of': [['--task-id', '--project-id', '--body', '--attachment-ids']]})
     c = g_comments_commands.add_parser('delete', parents=[common], help='Move a comment to the trash, where it stays for 30 days', description='Move a comment to the trash, where it stays for 30 days', usage='%(prog)s ID [options]', epilog=RUNTIME.command_epilog(['codapact-waymark comments delete ID --dry-run', 'codapact-waymark comments delete ID --yes']), formatter_class=RAW)
     c.add_argument('p_id', metavar='ID', nargs='?', default=argparse.SUPPRESS)
     c.add_argument('--id', dest='p_id', default=argparse.SUPPRESS, metavar='ID', help='same as ID')
@@ -206,8 +217,11 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument('--id', dest='p_id', default=argparse.SUPPRESS, metavar='ID', help='same as ID')
     c.add_argument('--body', dest='p_body', metavar='BODY', required=True)
     c.set_defaults(handler=_run_comments__edit, flags={'id': '--id', 'body.body': '--body'}, meta={'read_only': False, 'destructive': False, 'paginated': False, 'deprecated': False, 'operation': 'edit_comment'})
-    g_files = commands.add_parser('files', help='get', description="Run 'codapact-waymark files COMMAND --help' for a command's options and examples.")
+    g_files = commands.add_parser('files', help='add, get', description="Run 'codapact-waymark files COMMAND --help' for a command's options and examples.")
     g_files_commands = g_files.add_subparsers(dest="g_files", metavar="COMMAND", required=True)
+    c = g_files_commands.add_parser('add', parents=[common], help='Add a file; then attach it with its id to a new comment, or it is removed after a day', description='Add a file; then attach it with its id to a new comment, or it is removed\nafter a day', usage='%(prog)s --file FILE [options]', epilog=RUNTIME.command_epilog(['codapact-waymark files add --file FILE', 'codapact-waymark files add --file FILE --dry-run']), formatter_class=RAW)
+    c.add_argument('--file', dest='p_file', type=binary_value, metavar='FILE', required=True, help='The file, with its name, up to 25 MB')
+    c.set_defaults(handler=_run_files__add, flags={'body.file': '--file'}, meta={'read_only': False, 'destructive': False, 'paginated': False, 'deprecated': False, 'operation': 'add_file'})
     c = g_files_commands.add_parser('get', parents=[common], help='Get a file attached to a comment, such as an image', description='Get a file attached to a comment, such as an image', usage='%(prog)s ID [options]', epilog=RUNTIME.command_epilog(['codapact-waymark files get ID']), formatter_class=RAW)
     c.add_argument('p_id', metavar='ID', nargs='?', default=argparse.SUPPRESS)
     c.add_argument('--id', dest='p_id', default=argparse.SUPPRESS, metavar='ID', help='same as ID')

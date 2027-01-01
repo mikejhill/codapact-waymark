@@ -3,16 +3,27 @@
 # ruff: noqa: E501, UP013
 from __future__ import annotations
 
+from os import PathLike
 from typing import Literal, NotRequired, TypedDict
 
-__all__ = ['AddCommentBody', 'AddLabelBody', 'AddProjectBody', 'AddSectionBody', 'AddTaskBody', 'AddTaskBodyPriority', 'Comment', 'CommentAttachmentsItem', 'CompleteTaskBody', 'EditCommentBody', 'EditProjectBody', 'EditSectionBody', 'EditTaskBody', 'EditTaskBodyPriority', 'Error', 'ErrorError', 'Label', 'ListCommentsResponse', 'ListLabelsResponse', 'ListProjectsResponse', 'ListSectionsResponse', 'ListTasksResponse', 'ListTasksStatus', 'Project', 'ProjectMembersItem', 'Section', 'Task', 'TaskDue', 'TaskPriority', 'User']
+__all__ = ['FileContent', 'AddCommentBody', 'AddFileBody', 'AddLabelBody', 'AddProjectBody', 'AddSectionBody', 'AddTaskBody', 'AddTaskBodyPriority', 'Attachment', 'Comment', 'CompleteTaskBody', 'EditCommentBody', 'EditProjectBody', 'EditSectionBody', 'EditTaskBody', 'EditTaskBodyPriority', 'Error', 'ErrorError', 'Label', 'ListCommentsResponse', 'ListLabelsResponse', 'ListProjectsResponse', 'ListSectionsResponse', 'ListTasksResponse', 'ListTasksStatus', 'Project', 'ProjectMembersItem', 'Section', 'Task', 'TaskDue', 'TaskPriority', 'User']
+
+type FileContent = str | bytes | PathLike[str]
 
 AddCommentBody = TypedDict(
     'AddCommentBody',
     {
     'task_id': NotRequired["str"],
     'project_id': NotRequired["str"],
-    'body': "str",
+    'body': NotRequired["str"],
+    'attachment_ids': NotRequired["list[str]"],
+    },
+)
+
+AddFileBody = TypedDict(
+    'AddFileBody',
+    {
+    'file': "FileContent",
     },
 )
 
@@ -63,6 +74,16 @@ AddTaskBody = TypedDict(
 type AddTaskBodyPriority = Literal[1, 2, 3, 4]
 """1 is the most urgent, 4 is none"""
 
+Attachment = TypedDict(
+    'Attachment',
+    {
+    'id': "str",
+    'name': "str",
+    'type': "str",
+    'size': "int",
+    },
+)
+
 Comment = TypedDict(
     'Comment',
     {
@@ -72,19 +93,9 @@ Comment = TypedDict(
     'author_id': "str | None",
     'author_name': "str | None",
     'body': "str",
-    'attachments': "list[CommentAttachmentsItem]",
+    'attachments': "list[Attachment]",
     'created_at': "str",
     'updated_at': "str",
-    },
-)
-
-CommentAttachmentsItem = TypedDict(
-    'CommentAttachmentsItem',
-    {
-    'id': "str",
-    'name': "str",
-    'type': "str",
-    'size': "int",
     },
 )
 

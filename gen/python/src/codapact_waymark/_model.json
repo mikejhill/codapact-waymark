@@ -1794,7 +1794,7 @@
         "kind": "ref",
         "name": "Comment"
       },
-      "summary": "Add a comment to a task or a project",
+      "summary": "Add a comment, with or without files, to a task or a project",
       "tags": [
         "comments"
       ]
@@ -1954,6 +1954,72 @@
       "bindings": [
         {
           "kind": "http",
+          "method": "POST",
+          "params": [
+            {
+              "location": "body",
+              "param": "body",
+              "wire_name": "body"
+            }
+          ],
+          "path": "/files",
+          "request_media_type": "multipart/form-data",
+          "responses": [
+            {
+              "outcome": "result",
+              "status": "201"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "kind": "mutation",
+      "name": "add_file",
+      "namespace": [
+        "files"
+      ],
+      "params": [
+        {
+          "name": "body",
+          "type": {
+            "kind": "ref",
+            "name": "AddFileBody"
+          }
+        }
+      ],
+      "result": {
+        "kind": "ref",
+        "name": "Attachment"
+      },
+      "summary": "Add a file; then attach it with its id to a new comment, or it is removed after a day",
+      "tags": [
+        "files"
+      ]
+    },
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
           "method": "GET",
           "params": [
             {
@@ -2053,7 +2119,9 @@
           "wire_name": "projectId"
         },
         {
+          "docs": "The text, in Markdown. Only a comment with files can do without",
           "name": "body",
+          "required": false,
           "type": {
             "constraints": {
               "max_length": 15000,
@@ -2062,10 +2130,46 @@
             "kind": "primitive",
             "scalar": "string"
           }
+        },
+        {
+          "docs": "The `id` of each file to attach, as `addFile` gave it or as another comment lists it",
+          "name": "attachment_ids",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_items": 10
+            },
+            "item": {
+              "constraints": {
+                "max_length": 64,
+                "min_length": 1
+              },
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "list"
+          },
+          "wire_name": "attachmentIds"
         }
       ],
       "kind": "record",
       "name": "AddCommentBody"
+    },
+    {
+      "closed": true,
+      "fields": [
+        {
+          "docs": "The file, with its name, up to 25 MB",
+          "name": "file",
+          "type": {
+            "format": "binary",
+            "kind": "primitive",
+            "scalar": "bytes"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "AddFileBody"
     },
     {
       "closed": true,
@@ -2393,6 +2497,49 @@
     {
       "fields": [
         {
+          "docs": "`getFile` returns the file with this id",
+          "name": "id",
+          "type": {
+            "constraints": {
+              "max_length": 64,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "name",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "type",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "size",
+          "type": {
+            "constraints": {
+              "maximum": 9007199254740991.0,
+              "minimum": -9007199254740991.0
+            },
+            "kind": "primitive",
+            "scalar": "integer"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "Attachment"
+    },
+    {
+      "fields": [
+        {
           "name": "id",
           "type": {
             "constraints": {
@@ -2472,7 +2619,7 @@
           "type": {
             "item": {
               "kind": "ref",
-              "name": "CommentAttachmentsItem"
+              "name": "Attachment"
             },
             "kind": "list"
           }
@@ -2498,49 +2645,6 @@
       ],
       "kind": "record",
       "name": "Comment"
-    },
-    {
-      "fields": [
-        {
-          "docs": "`getFile` returns the file with this id",
-          "name": "id",
-          "type": {
-            "constraints": {
-              "max_length": 64,
-              "min_length": 1
-            },
-            "kind": "primitive",
-            "scalar": "string"
-          }
-        },
-        {
-          "name": "name",
-          "type": {
-            "kind": "primitive",
-            "scalar": "string"
-          }
-        },
-        {
-          "name": "type",
-          "type": {
-            "kind": "primitive",
-            "scalar": "string"
-          }
-        },
-        {
-          "name": "size",
-          "type": {
-            "constraints": {
-              "maximum": 9007199254740991.0,
-              "minimum": -9007199254740991.0
-            },
-            "kind": "primitive",
-            "scalar": "integer"
-          }
-        }
-      ],
-      "kind": "record",
-      "name": "CommentAttachmentsItem"
     },
     {
       "closed": true,
@@ -3694,5 +3798,5 @@
       "name": "User"
     }
   ],
-  "version": "1.28.0"
+  "version": "1.29.0"
 }
