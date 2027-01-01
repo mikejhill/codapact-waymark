@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.0](https://github.com/mikejhill/codapact-waymark/compare/v0.9.0...v0.10.0) (2027-01-01)
+
+
+### Features
+
+* save files from comments with --save ([#29](https://github.com/mikejhill/codapact-waymark/issues/29)) ([3021a0c](https://github.com/mikejhill/codapact-waymark/commit/3021a0c9d921f21bddc178f67662e34d4190f210))
+
 ## [0.9.0](https://github.com/mikejhill/codapact-waymark/compare/v0.8.0...v0.9.0) (2027-01-01)
 
 
