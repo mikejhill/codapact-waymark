@@ -119,6 +119,7 @@
           ]
         }
       ],
+      "docs": "Needs a token with the scope `tasks:read`.",
       "errors": [
         {
           "docs": "What went wrong, and what to do",
@@ -259,12 +260,17 @@
               "status": "201"
             },
             {
+              "outcome": "result",
+              "status": "202"
+            },
+            {
               "outcome": "default_error",
               "status": "default"
             }
           ]
         }
       ],
+      "docs": "Needs a token with the scope `tasks:write`.",
       "errors": [
         {
           "docs": "What went wrong, and what to do",
@@ -331,6 +337,7 @@
           ]
         }
       ],
+      "docs": "Needs a token with the scope `tasks:read`.",
       "errors": [
         {
           "docs": "What went wrong, and what to do",
@@ -400,6 +407,7 @@
           ]
         }
       ],
+      "docs": "Needs a token with the scope `delete`.",
       "errors": [
         {
           "docs": "What went wrong, and what to do",
@@ -464,12 +472,17 @@
               "status": "200"
             },
             {
+              "outcome": "result",
+              "status": "202"
+            },
+            {
               "outcome": "default_error",
               "status": "default"
             }
           ]
         }
       ],
+      "docs": "Needs a token with the scope `tasks:write`.",
       "errors": [
         {
           "docs": "What went wrong, and what to do",
@@ -543,12 +556,17 @@
               "status": "200"
             },
             {
+              "outcome": "result",
+              "status": "202"
+            },
+            {
               "outcome": "default_error",
               "status": "default"
             }
           ]
         }
       ],
+      "docs": "Needs a token with the scope `tasks:write`.",
       "errors": [
         {
           "docs": "What went wrong, and what to do",
@@ -608,6 +626,90 @@
               "location": "path",
               "param": "id",
               "wire_name": "id"
+            },
+            {
+              "location": "body",
+              "param": "body",
+              "wire_name": "body"
+            }
+          ],
+          "path": "/tasks/{id}/completions",
+          "request_media_type": "application/json",
+          "responses": [
+            {
+              "outcome": "result",
+              "status": "200"
+            },
+            {
+              "outcome": "result",
+              "status": "202"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "docs": "Needs a token with the scope `tasks:write`.",
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "kind": "mutation",
+      "name": "record_completions",
+      "namespace": [
+        "tasks"
+      ],
+      "params": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "body",
+          "type": {
+            "kind": "ref",
+            "name": "RecordCompletionsBody"
+          }
+        }
+      ],
+      "result": {
+        "kind": "ref",
+        "name": "RecordCompletionsResponse"
+      },
+      "summary": "Record when a task was done in the past; only its history and the count in Progress change",
+      "tags": [
+        "tasks"
+      ]
+    },
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
+          "method": "POST",
+          "params": [
+            {
+              "explode": false,
+              "location": "path",
+              "param": "id",
+              "wire_name": "id"
             }
           ],
           "path": "/tasks/{id}/reopen",
@@ -617,12 +719,17 @@
               "status": "200"
             },
             {
+              "outcome": "result",
+              "status": "202"
+            },
+            {
               "outcome": "default_error",
               "status": "default"
             }
           ]
         }
       ],
+      "docs": "Needs a token with the scope `tasks:write`.",
       "errors": [
         {
           "docs": "What went wrong, and what to do",
@@ -693,6 +800,7 @@
           ]
         }
       ],
+      "docs": "Needs a token with the scope `projects:read`.",
       "errors": [
         {
           "docs": "What went wrong, and what to do",
@@ -784,12 +892,17 @@
               "status": "201"
             },
             {
+              "outcome": "result",
+              "status": "202"
+            },
+            {
               "outcome": "default_error",
               "status": "default"
             }
           ]
         }
       ],
+      "docs": "Needs a token with the scope `projects:write`.",
       "errors": [
         {
           "docs": "What went wrong, and what to do",
@@ -856,6 +969,7 @@
           ]
         }
       ],
+      "docs": "Needs a token with the scope `projects:read`.",
       "errors": [
         {
           "docs": "What went wrong, and what to do",
@@ -925,6 +1039,7 @@
           ]
         }
       ],
+      "docs": "Needs a token with the scope `delete`.",
       "errors": [
         {
           "docs": "What went wrong, and what to do",
@@ -989,12 +1104,17 @@
               "status": "200"
             },
             {
+              "outcome": "result",
+              "status": "202"
+            },
+            {
               "outcome": "default_error",
               "status": "default"
             }
           ]
         }
       ],
+      "docs": "Needs a token with the scope `projects:write`.",
       "errors": [
         {
           "docs": "What went wrong, and what to do",
@@ -1077,6 +1197,7 @@
           ]
         }
       ],
+      "docs": "Needs a token with the scope `projects:read`.",
       "errors": [
         {
           "docs": "What went wrong, and what to do",
@@ -1181,12 +1302,17 @@
               "status": "201"
             },
             {
+              "outcome": "result",
+              "status": "202"
+            },
+            {
               "outcome": "default_error",
               "status": "default"
             }
           ]
         }
       ],
+      "docs": "Needs a token with the scope `projects:write`.",
       "errors": [
         {
           "docs": "What went wrong, and what to do",
@@ -1254,6 +1380,7 @@
           ]
         }
       ],
+      "docs": "Needs a token with the scope `delete`.",
       "errors": [
         {
           "docs": "What went wrong, and what to do",
@@ -1318,12 +1445,17 @@
               "status": "200"
             },
             {
+              "outcome": "result",
+              "status": "202"
+            },
+            {
               "outcome": "default_error",
               "status": "default"
             }
           ]
         }
       ],
+      "docs": "Needs a token with the scope `projects:write`.",
       "errors": [
         {
           "docs": "What went wrong, and what to do",
@@ -1401,6 +1533,7 @@
           ]
         }
       ],
+      "docs": "Needs a token with the scope `projects:read`.",
       "errors": [
         {
           "docs": "What went wrong, and what to do",
@@ -1492,12 +1625,17 @@
               "status": "201"
             },
             {
+              "outcome": "result",
+              "status": "202"
+            },
+            {
               "outcome": "default_error",
               "status": "default"
             }
           ]
         }
       ],
+      "docs": "Needs a token with the scope `projects:write`.",
       "errors": [
         {
           "docs": "What went wrong, and what to do",
@@ -1565,6 +1703,7 @@
           ]
         }
       ],
+      "docs": "Needs a token with the scope `delete`.",
       "errors": [
         {
           "docs": "What went wrong, and what to do",
@@ -1643,6 +1782,7 @@
           ]
         }
       ],
+      "docs": "Needs a token with the scope `tasks:read`.",
       "errors": [
         {
           "docs": "What went wrong, and what to do",
@@ -1760,12 +1900,17 @@
               "status": "201"
             },
             {
+              "outcome": "result",
+              "status": "202"
+            },
+            {
               "outcome": "default_error",
               "status": "default"
             }
           ]
         }
       ],
+      "docs": "Needs a token with the scope `tasks:write`.",
       "errors": [
         {
           "docs": "What went wrong, and what to do",
@@ -1833,6 +1978,7 @@
           ]
         }
       ],
+      "docs": "Needs a token with the scope `delete`.",
       "errors": [
         {
           "docs": "What went wrong, and what to do",
@@ -1897,12 +2043,17 @@
               "status": "200"
             },
             {
+              "outcome": "result",
+              "status": "202"
+            },
+            {
               "outcome": "default_error",
               "status": "default"
             }
           ]
         }
       ],
+      "docs": "Needs a token with the scope `tasks:write`.",
       "errors": [
         {
           "docs": "What went wrong, and what to do",
@@ -1970,12 +2121,17 @@
               "status": "201"
             },
             {
+              "outcome": "result",
+              "status": "202"
+            },
+            {
               "outcome": "default_error",
               "status": "default"
             }
           ]
         }
       ],
+      "docs": "Needs a token with the scope `tasks:write`.",
       "errors": [
         {
           "docs": "What went wrong, and what to do",
@@ -2043,6 +2199,7 @@
           ]
         }
       ],
+      "docs": "Needs a token with the scope `tasks:read`.",
       "errors": [
         {
           "docs": "What went wrong, and what to do",
@@ -2156,6 +2313,19 @@
       "name": "AddCommentBody"
     },
     {
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "AddCommentResponse"
+    },
+    {
       "closed": true,
       "fields": [
         {
@@ -2170,6 +2340,19 @@
       ],
       "kind": "record",
       "name": "AddFileBody"
+    },
+    {
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "AddFileResponse"
     },
     {
       "closed": true,
@@ -2187,6 +2370,19 @@
       ],
       "kind": "record",
       "name": "AddLabelBody"
+    },
+    {
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "AddLabelResponse"
     },
     {
       "closed": true,
@@ -2256,6 +2452,19 @@
       "name": "AddProjectBody"
     },
     {
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "AddProjectResponse"
+    },
+    {
       "closed": true,
       "fields": [
         {
@@ -2284,6 +2493,19 @@
       ],
       "kind": "record",
       "name": "AddSectionBody"
+    },
+    {
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "AddSectionResponse"
     },
     {
       "closed": true,
@@ -2497,6 +2719,19 @@
     {
       "fields": [
         {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "AddTaskResponse"
+    },
+    {
+      "fields": [
+        {
           "docs": "`getFile` returns the file with this id",
           "name": "id",
           "type": {
@@ -2666,6 +2901,19 @@
       "name": "CompleteTaskBody"
     },
     {
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "CompleteTaskResponse"
+    },
+    {
       "closed": true,
       "fields": [
         {
@@ -2682,6 +2930,19 @@
       ],
       "kind": "record",
       "name": "EditCommentBody"
+    },
+    {
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "EditCommentResponse"
     },
     {
       "closed": true,
@@ -2742,6 +3003,19 @@
       "name": "EditProjectBody"
     },
     {
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "EditProjectResponse"
+    },
+    {
       "closed": true,
       "fields": [
         {
@@ -2758,6 +3032,19 @@
       ],
       "kind": "record",
       "name": "EditSectionBody"
+    },
+    {
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "EditSectionResponse"
     },
     {
       "closed": true,
@@ -2993,6 +3280,19 @@
           "value": 4
         }
       ]
+    },
+    {
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "EditTaskResponse"
     },
     {
       "fields": [
@@ -3397,6 +3697,133 @@
       "name": "ProjectMembersItem"
     },
     {
+      "closed": true,
+      "fields": [
+        {
+          "name": "completions",
+          "type": {
+            "constraints": {
+              "max_items": 1000,
+              "min_items": 1
+            },
+            "item": {
+              "kind": "ref",
+              "name": "RecordCompletionsBodyCompletionsItem"
+            },
+            "kind": "list"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "RecordCompletionsBody"
+    },
+    {
+      "closed": true,
+      "fields": [
+        {
+          "docs": "The day, when the time is not known",
+          "name": "on",
+          "required": false,
+          "type": {
+            "constraints": {
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            },
+            "format": "date",
+            "kind": "primitive",
+            "scalar": "date"
+          }
+        },
+        {
+          "docs": "The instant, when the time is known",
+          "name": "at",
+          "required": false,
+          "type": {
+            "format": "date-time",
+            "kind": "primitive",
+            "scalar": "datetime"
+          }
+        },
+        {
+          "docs": "Who did it: you, or someone who shares the project. You when left out.",
+          "name": "by",
+          "required": false,
+          "type": {
+            "constraints": {
+              "max_length": 64,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "RecordCompletionsBodyCompletionsItem"
+    },
+    {
+      "fields": [
+        {
+          "docs": "The task",
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
+        {
+          "name": "recorded",
+          "type": {
+            "constraints": {
+              "maximum": 9007199254740991.0,
+              "minimum": -9007199254740991.0
+            },
+            "kind": "primitive",
+            "scalar": "integer"
+          }
+        },
+        {
+          "docs": "How many were in the history already",
+          "name": "skipped",
+          "type": {
+            "constraints": {
+              "maximum": 9007199254740991.0,
+              "minimum": -9007199254740991.0
+            },
+            "kind": "primitive",
+            "scalar": "integer"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "RecordCompletionsResponse"
+    },
+    {
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "RecordCompletionsResponse2"
+    },
+    {
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "ReopenTaskResponse"
+    },
+    {
       "fields": [
         {
           "name": "id",
@@ -3798,5 +4225,5 @@
       "name": "User"
     }
   ],
-  "version": "1.29.0"
+  "version": "1.30.0"
 }
