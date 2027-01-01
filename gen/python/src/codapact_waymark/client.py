@@ -36,7 +36,7 @@ class _CommentsResource:
         self._runtime = runtime
 
     def list(self, *, task_id: str | Unset = UNSET, project_id: str | Unset = UNSET, limit: int | Unset = UNSET, cursor: str | Unset = UNSET) -> _t.ListCommentsResponse:
-        """List comments, oldest first"""
+        """List comments, oldest first: every one you can see, or those of one task or project"""
         return cast('_t.ListCommentsResponse', self._runtime.call('list_comments', call_args({'task_id': task_id, 'project_id': project_id, 'limit': limit, 'cursor': cursor})))
 
     def list_iter(self, *, task_id: str | Unset = UNSET, project_id: str | Unset = UNSET, limit: int | Unset = UNSET, cursor: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.Comment]:
@@ -84,7 +84,7 @@ class _ProjectsResource:
         self._runtime = runtime
 
     def list(self, *, limit: int | Unset = UNSET, cursor: str | Unset = UNSET) -> _t.ListProjectsResponse:
-        """List projects, oldest first"""
+        """List projects, oldest first, each with its number of open tasks (sub-tasks not counted)"""
         return cast('_t.ListProjectsResponse', self._runtime.call('list_projects', call_args({'limit': limit, 'cursor': cursor})))
 
     def list_iter(self, *, limit: int | Unset = UNSET, cursor: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.Project]:
@@ -159,9 +159,9 @@ class _TasksResource:
         """Move a task to the trash, where it stays for 30 days"""
         self._runtime.call('delete_task', call_args({'id': id}))
 
-    def edit(self, *, id: str, title: str | Unset = UNSET, description: str | Unset = UNSET, priority: _t.EditTaskBodyPriority | Unset = UNSET, labels: builtins.list[str] | Unset = UNSET, due: str | None | Unset = UNSET, deadline: str | None | Unset = UNSET, duration_minutes: int | None | Unset = UNSET, assignee_id: str | None | Unset = UNSET, project_id: str | Unset = UNSET, section_id: str | None | Unset = UNSET, parent_id: str | None | Unset = UNSET) -> _t.Task:
+    def edit(self, *, id: str, title: str | Unset = UNSET, description: str | Unset = UNSET, priority: _t.EditTaskBodyPriority | Unset = UNSET, labels: builtins.list[str] | Unset = UNSET, due: str | None | Unset = UNSET, deadline: str | None | Unset = UNSET, duration_minutes: int | None | Unset = UNSET, assignee_id: str | None | Unset = UNSET, project_id: str | Unset = UNSET, section_id: str | None | Unset = UNSET, parent_id: str | None | Unset = UNSET, add_labels: builtins.list[str] | Unset = UNSET, remove_labels: builtins.list[str] | Unset = UNSET) -> _t.Task:
         """Change or move a task; fields left out stay as they are"""
-        return cast('_t.Task', self._runtime.call('edit_task', call_args({'id': id}, {'body': {'title': title, 'description': description, 'priority': priority, 'labels': labels, 'due': due, 'deadline': deadline, 'duration_minutes': duration_minutes, 'assignee_id': assignee_id, 'project_id': project_id, 'section_id': section_id, 'parent_id': parent_id}})))
+        return cast('_t.Task', self._runtime.call('edit_task', call_args({'id': id}, {'body': {'title': title, 'description': description, 'priority': priority, 'labels': labels, 'due': due, 'deadline': deadline, 'duration_minutes': duration_minutes, 'assignee_id': assignee_id, 'project_id': project_id, 'section_id': section_id, 'parent_id': parent_id, 'add_labels': add_labels, 'remove_labels': remove_labels}})))
 
     def complete(self, *, id: str, on: str | Unset = UNSET) -> _t.Task:
         """Complete a task; a repeating one moves to its next date"""

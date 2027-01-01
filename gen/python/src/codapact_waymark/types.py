@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from typing import Literal, NotRequired, TypedDict
 
-__all__ = ['AddCommentBody', 'AddLabelBody', 'AddProjectBody', 'AddSectionBody', 'AddTaskBody', 'AddTaskBodyPriority', 'Comment', 'CommentAttachmentsItem', 'CompleteTaskBody', 'EditCommentBody', 'EditProjectBody', 'EditSectionBody', 'EditTaskBody', 'EditTaskBodyPriority', 'Error', 'ErrorError', 'Label', 'ListCommentsResponse', 'ListLabelsResponse', 'ListProjectsResponse', 'ListSectionsResponse', 'ListTasksResponse', 'ListTasksStatus', 'Project', 'Section', 'Task', 'TaskDue', 'TaskPriority', 'User']
+__all__ = ['AddCommentBody', 'AddLabelBody', 'AddProjectBody', 'AddSectionBody', 'AddTaskBody', 'AddTaskBodyPriority', 'Comment', 'CommentAttachmentsItem', 'CompleteTaskBody', 'EditCommentBody', 'EditProjectBody', 'EditSectionBody', 'EditTaskBody', 'EditTaskBodyPriority', 'Error', 'ErrorError', 'Label', 'ListCommentsResponse', 'ListLabelsResponse', 'ListProjectsResponse', 'ListSectionsResponse', 'ListTasksResponse', 'ListTasksStatus', 'Project', 'ProjectMembersItem', 'Section', 'Task', 'TaskDue', 'TaskPriority', 'User']
 
 AddCommentBody = TypedDict(
     'AddCommentBody',
@@ -70,6 +70,7 @@ Comment = TypedDict(
     'task_id': "str | None",
     'project_id': "str | None",
     'author_id': "str | None",
+    'author_name': "str | None",
     'body': "str",
     'attachments': "list[CommentAttachmentsItem]",
     'created_at': "str",
@@ -132,6 +133,8 @@ EditTaskBody = TypedDict(
     'project_id': NotRequired["str"],
     'section_id': NotRequired["str | None"],
     'parent_id': NotRequired["str | None"],
+    'add_labels': NotRequired["list[str]"],
+    'remove_labels': NotRequired["list[str]"],
     },
 )
 
@@ -218,8 +221,18 @@ Project = TypedDict(
     'is_inbox': "bool",
     'favorite': "bool",
     'archived': "bool",
+    'open_tasks': "int",
+    'members': "list[ProjectMembersItem]",
     'created_at': "str",
     'updated_at': "str",
+    },
+)
+
+ProjectMembersItem = TypedDict(
+    'ProjectMembersItem',
+    {
+    'id': "str",
+    'name': "str",
     },
 )
 
@@ -241,11 +254,15 @@ Task = TypedDict(
     'title': "str",
     'description': "str",
     'project_id': "str",
+    'project_name': "str",
     'section_id': "str | None",
+    'section_name': "str | None",
     'parent_id': "str | None",
     'priority': "TaskPriority",
     'labels': "list[str]",
     'assignee_id': "str | None",
+    'assignee_name': "str | None",
+    'comment_count': "int",
     'due': "TaskDue | None",
     'deadline': "str | None",
     'duration_minutes': "int | None",
@@ -264,9 +281,10 @@ TaskDue = TypedDict(
     'text': "str",
     },
 )
+"""The day it is planned for"""
 
 type TaskPriority = Literal[1, 2, 3, 4]
-"""1 is the most urgent"""
+"""1 is the most urgent, 4 is none"""
 
 User = TypedDict(
     'User',
