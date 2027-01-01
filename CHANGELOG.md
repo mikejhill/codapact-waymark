@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.1](https://github.com/mikejhill/codapact-waymark/compare/v0.6.0...v0.6.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* make the sign-in questions read well at any width ([#19](https://github.com/mikejhill/codapact-waymark/issues/19)) ([d3acbdb](https://github.com/mikejhill/codapact-waymark/commit/d3acbdbe8f9e29538d8ecab6f98f982527881e81))
+
 ## [0.6.0](https://github.com/mikejhill/codapact-waymark/compare/v0.5.0...v0.6.0) (2026-12-31)
 
 
