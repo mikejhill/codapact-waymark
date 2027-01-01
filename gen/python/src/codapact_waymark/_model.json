@@ -1942,6 +1942,76 @@
       "tags": [
         "comments"
       ]
+    },
+    {
+      "auth": {
+        "alternatives": [
+          [
+            "token"
+          ]
+        ]
+      },
+      "bindings": [
+        {
+          "kind": "http",
+          "method": "GET",
+          "params": [
+            {
+              "explode": false,
+              "location": "path",
+              "param": "id",
+              "wire_name": "id"
+            }
+          ],
+          "path": "/files/{id}",
+          "responses": [
+            {
+              "media_type": "application/octet-stream",
+              "outcome": "result",
+              "status": "200"
+            },
+            {
+              "outcome": "default_error",
+              "status": "default"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "docs": "What went wrong, and what to do",
+          "name": "default_error",
+          "type": {
+            "kind": "ref",
+            "name": "Error"
+          }
+        }
+      ],
+      "idempotent": true,
+      "kind": "query",
+      "name": "get_file",
+      "namespace": [
+        "files"
+      ],
+      "params": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        }
+      ],
+      "read_only": true,
+      "result": {
+        "format": "binary",
+        "kind": "primitive",
+        "scalar": "bytes"
+      },
+      "summary": "Get a file attached to a comment, such as an image",
+      "tags": [
+        "files"
+      ]
     }
   ],
   "servers": [
@@ -2431,6 +2501,18 @@
     },
     {
       "fields": [
+        {
+          "docs": "`getFile` returns the file with this id",
+          "name": "id",
+          "type": {
+            "constraints": {
+              "max_length": 64,
+              "min_length": 1
+            },
+            "kind": "primitive",
+            "scalar": "string"
+          }
+        },
         {
           "name": "name",
           "type": {
@@ -3612,5 +3694,5 @@
       "name": "User"
     }
   ],
-  "version": "1.25.0"
+  "version": "1.28.0"
 }

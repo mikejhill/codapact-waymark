@@ -81,6 +81,7 @@ Comment = TypedDict(
 CommentAttachmentsItem = TypedDict(
     'CommentAttachmentsItem',
     {
+    'id': "str",
     'name': "str",
     'type': "str",
     'size': "int",

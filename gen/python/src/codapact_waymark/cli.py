@@ -12,7 +12,7 @@ from codapact.runtime.cli import CliRuntime, compact, integer
 from .client import Client
 from .client import _model as _api_model
 
-RUNTIME = CliRuntime(program='codapact-waymark', env_prefix='WAYMARK', version='0.1.0', distribution='codapact-waymark', api_name='Waymark API', api_version='1.25.0', model=_api_model, auth_plugin='', auth_config={'token': {'docs': 'In Waymark, open Settings > Integrations and make a token. Choose Read Only unless you want to change tasks. It is shown once, with the commands that set up this tool.', 'check': 'get_user', 'labels': {'secret': 'Token'}}}, extensions=('codapact_waymark.tips:extension',), skill='codapact_waymark')
+RUNTIME = CliRuntime(program='codapact-waymark', env_prefix='WAYMARK', version='0.1.0', distribution='codapact-waymark', api_name='Waymark API', api_version='1.28.0', model=_api_model, auth_plugin='', auth_config={'token': {'docs': 'In Waymark, open Settings > Integrations and make a token. Choose Read Only unless you want to change tasks. It is shown once, with the commands that set up this tool.', 'check': 'get_user', 'labels': {'secret': 'Token'}}}, extensions=('codapact_waymark.tips:extension',), skill='codapact_waymark')
 RAW = argparse.RawDescriptionHelpFormatter
 
 
@@ -40,6 +40,12 @@ def _run_comments__edit(client: Client, args: argparse.Namespace) -> Any:
     RUNTIME.require(args, 'p_id', 'ID (or --id)')
     kwargs = compact({'id': getattr(args, 'p_id', None), 'body': args.p_body})
     return client.comments.edit(**kwargs)
+
+
+def _run_files__get(client: Client, args: argparse.Namespace) -> Any:
+    RUNTIME.require(args, 'p_id', 'ID (or --id)')
+    kwargs = compact({'id': getattr(args, 'p_id', None)})
+    return client.files.get(**kwargs)
 
 
 def _run_labels__list(client: Client, args: argparse.Namespace) -> Any:
@@ -173,7 +179,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = RUNTIME.parser(
         description='Work with your tasks from scripts and other apps. Make a token in Waymark\nunder Integrations.',
         epilog="credentials:\n  token: set WAYMARK_TOKEN, WAYMARK_TOKEN_COMMAND, or run 'codapact-waymark auth login'",
-        examples=['codapact-waymark projects get ID', 'codapact-waymark comments list --all --max-items 100 -o jsonl'],
+        examples=['codapact-waymark files get ID', 'codapact-waymark comments list --all --max-items 100 -o jsonl'],
     )
     commands = parser.add_subparsers(dest="command", metavar="COMMAND", required=True)
     g_comments = commands.add_parser('comments', help='add, delete, edit, list', description="Run 'codapact-waymark comments COMMAND --help' for a command's options and examples.")
@@ -200,6 +206,12 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument('--id', dest='p_id', default=argparse.SUPPRESS, metavar='ID', help='same as ID')
     c.add_argument('--body', dest='p_body', metavar='BODY', required=True)
     c.set_defaults(handler=_run_comments__edit, flags={'id': '--id', 'body.body': '--body'}, meta={'read_only': False, 'destructive': False, 'paginated': False, 'deprecated': False, 'operation': 'edit_comment'})
+    g_files = commands.add_parser('files', help='get', description="Run 'codapact-waymark files COMMAND --help' for a command's options and examples.")
+    g_files_commands = g_files.add_subparsers(dest="g_files", metavar="COMMAND", required=True)
+    c = g_files_commands.add_parser('get', parents=[common], help='Get a file attached to a comment, such as an image', description='Get a file attached to a comment, such as an image', usage='%(prog)s ID [options]', epilog=RUNTIME.command_epilog(['codapact-waymark files get ID']), formatter_class=RAW)
+    c.add_argument('p_id', metavar='ID', nargs='?', default=argparse.SUPPRESS)
+    c.add_argument('--id', dest='p_id', default=argparse.SUPPRESS, metavar='ID', help='same as ID')
+    c.set_defaults(handler=_run_files__get, flags={'id': '--id'}, meta={'read_only': True, 'destructive': False, 'paginated': False, 'deprecated': False, 'operation': 'get_file'})
     g_labels = commands.add_parser('labels', help='add, delete, list', description="Run 'codapact-waymark labels COMMAND --help' for a command's options and examples.")
     g_labels_commands = g_labels.add_subparsers(dest="g_labels", metavar="COMMAND", required=True)
     c = g_labels_commands.add_parser('list', parents=[common], help='List labels, oldest first', description='List labels, oldest first', usage='%(prog)s [options]', epilog=RUNTIME.command_epilog(['codapact-waymark labels list', 'codapact-waymark labels list --all --max-items 100 -o jsonl']), formatter_class=RAW)
