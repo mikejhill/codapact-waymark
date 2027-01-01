@@ -60,6 +60,19 @@
         "token"
       ],
       "method": "GET",
+      "name": "files get",
+      "path": "/files/[^/]+$",
+      "run": [
+        "files",
+        "get",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "GET",
       "name": "labels list",
       "path": "/labels$",
       "run": [
@@ -343,6 +356,10 @@
     [
       "comments",
       "edit"
+    ],
+    [
+      "files",
+      "get"
     ],
     [
       "labels",

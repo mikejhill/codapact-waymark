@@ -7,6 +7,7 @@ import builtins
 from collections.abc import Iterator, Mapping, Sequence
 from functools import cache
 from importlib.resources import files
+from os import PathLike
 from typing import Any, cast
 
 from codapact.runtime import (
@@ -54,6 +55,16 @@ class _CommentsResource:
     def edit(self, *, id: str, body: str) -> _t.Comment:
         """Change a comment you wrote"""
         return cast('_t.Comment', self._runtime.call('edit_comment', call_args({'id': id}, {'body': {'body': body}}, required=frozenset({'body'}))))
+
+class _FilesResource:
+    """Operations under ``files``."""
+
+    def __init__(self, runtime: RuntimeClient) -> None:
+        self._runtime = runtime
+
+    def get(self, *, id: str) -> str | bytes | PathLike[str]:
+        """Get a file attached to a comment, such as an image"""
+        return cast('str | bytes | PathLike[str]', self._runtime.call('get_file', call_args({'id': id})))
 
 class _LabelsResource:
     """Operations under ``labels``."""
@@ -223,6 +234,7 @@ class Client:
             server_fingerprints=server_fingerprints,
         )
         self.comments = _CommentsResource(self._runtime)
+        self.files = _FilesResource(self._runtime)
         self.labels = _LabelsResource(self._runtime)
         self.projects = _ProjectsResource(self._runtime)
         self.sections = _SectionsResource(self._runtime)
