@@ -6,7 +6,7 @@ from __future__ import annotations
 from os import PathLike
 from typing import Literal, NotRequired, TypedDict
 
-__all__ = ['FileContent', 'AddCommentBody', 'AddFileBody', 'AddLabelBody', 'AddProjectBody', 'AddSectionBody', 'AddTaskBody', 'AddTaskBodyPriority', 'Attachment', 'Comment', 'CompleteTaskBody', 'EditCommentBody', 'EditProjectBody', 'EditSectionBody', 'EditTaskBody', 'EditTaskBodyPriority', 'Error', 'ErrorError', 'Label', 'ListCommentsResponse', 'ListLabelsResponse', 'ListProjectsResponse', 'ListSectionsResponse', 'ListTasksResponse', 'ListTasksStatus', 'Project', 'ProjectMembersItem', 'Section', 'Task', 'TaskDue', 'TaskPriority', 'User']
+__all__ = ['FileContent', 'AddCommentBody', 'AddCommentResponse', 'AddFileBody', 'AddFileResponse', 'AddLabelBody', 'AddLabelResponse', 'AddProjectBody', 'AddProjectResponse', 'AddSectionBody', 'AddSectionResponse', 'AddTaskBody', 'AddTaskBodyPriority', 'AddTaskResponse', 'Attachment', 'Comment', 'CompleteTaskBody', 'CompleteTaskResponse', 'EditCommentBody', 'EditCommentResponse', 'EditProjectBody', 'EditProjectResponse', 'EditSectionBody', 'EditSectionResponse', 'EditTaskBody', 'EditTaskBodyPriority', 'EditTaskResponse', 'Error', 'ErrorError', 'Label', 'ListCommentsResponse', 'ListLabelsResponse', 'ListProjectsResponse', 'ListSectionsResponse', 'ListTasksResponse', 'ListTasksStatus', 'Project', 'ProjectMembersItem', 'RecordCompletionsBody', 'RecordCompletionsBodyCompletionsItem', 'RecordCompletionsResponse', 'RecordCompletionsResponse2', 'ReopenTaskResponse', 'Section', 'Task', 'TaskDue', 'TaskPriority', 'User']
 
 type FileContent = str | bytes | PathLike[str]
 
@@ -20,6 +20,13 @@ AddCommentBody = TypedDict(
     },
 )
 
+AddCommentResponse = TypedDict(
+    'AddCommentResponse',
+    {
+    'id': "str",
+    },
+)
+
 AddFileBody = TypedDict(
     'AddFileBody',
     {
@@ -27,10 +34,24 @@ AddFileBody = TypedDict(
     },
 )
 
+AddFileResponse = TypedDict(
+    'AddFileResponse',
+    {
+    'id': "str",
+    },
+)
+
 AddLabelBody = TypedDict(
     'AddLabelBody',
     {
     'name': "str",
+    },
+)
+
+AddLabelResponse = TypedDict(
+    'AddLabelResponse',
+    {
+    'id': "str",
     },
 )
 
@@ -45,11 +66,25 @@ AddProjectBody = TypedDict(
     },
 )
 
+AddProjectResponse = TypedDict(
+    'AddProjectResponse',
+    {
+    'id': "str",
+    },
+)
+
 AddSectionBody = TypedDict(
     'AddSectionBody',
     {
     'project_id': "str",
     'name': "str",
+    },
+)
+
+AddSectionResponse = TypedDict(
+    'AddSectionResponse',
+    {
+    'id': "str",
     },
 )
 
@@ -73,6 +108,13 @@ AddTaskBody = TypedDict(
 
 type AddTaskBodyPriority = Literal[1, 2, 3, 4]
 """1 is the most urgent, 4 is none"""
+
+AddTaskResponse = TypedDict(
+    'AddTaskResponse',
+    {
+    'id': "str",
+    },
+)
 
 Attachment = TypedDict(
     'Attachment',
@@ -106,10 +148,24 @@ CompleteTaskBody = TypedDict(
     },
 )
 
+CompleteTaskResponse = TypedDict(
+    'CompleteTaskResponse',
+    {
+    'id': "str",
+    },
+)
+
 EditCommentBody = TypedDict(
     'EditCommentBody',
     {
     'body': "str",
+    },
+)
+
+EditCommentResponse = TypedDict(
+    'EditCommentResponse',
+    {
+    'id': "str",
     },
 )
 
@@ -124,10 +180,24 @@ EditProjectBody = TypedDict(
     },
 )
 
+EditProjectResponse = TypedDict(
+    'EditProjectResponse',
+    {
+    'id': "str",
+    },
+)
+
 EditSectionBody = TypedDict(
     'EditSectionBody',
     {
     'name': "str",
+    },
+)
+
+EditSectionResponse = TypedDict(
+    'EditSectionResponse',
+    {
+    'id': "str",
     },
 )
 
@@ -152,6 +222,13 @@ EditTaskBody = TypedDict(
 
 type EditTaskBodyPriority = Literal[1, 2, 3, 4]
 """1 is the most urgent, 4 is none"""
+
+EditTaskResponse = TypedDict(
+    'EditTaskResponse',
+    {
+    'id': "str",
+    },
+)
 
 Error = TypedDict(
     'Error',
@@ -245,6 +322,45 @@ ProjectMembersItem = TypedDict(
     {
     'id': "str",
     'name': "str",
+    },
+)
+
+RecordCompletionsBody = TypedDict(
+    'RecordCompletionsBody',
+    {
+    'completions': "list[RecordCompletionsBodyCompletionsItem]",
+    },
+)
+
+RecordCompletionsBodyCompletionsItem = TypedDict(
+    'RecordCompletionsBodyCompletionsItem',
+    {
+    'on': NotRequired["str"],
+    'at': NotRequired["str"],
+    'by': NotRequired["str"],
+    },
+)
+
+RecordCompletionsResponse = TypedDict(
+    'RecordCompletionsResponse',
+    {
+    'id': "str",
+    'recorded': "int",
+    'skipped': "int",
+    },
+)
+
+RecordCompletionsResponse2 = TypedDict(
+    'RecordCompletionsResponse2',
+    {
+    'id': "str",
+    },
+)
+
+ReopenTaskResponse = TypedDict(
+    'ReopenTaskResponse',
+    {
+    'id': "str",
     },
 )
 

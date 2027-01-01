@@ -333,6 +333,21 @@
         "token"
       ],
       "method": "POST",
+      "name": "tasks record-completions",
+      "path": "/tasks/[^/]+/completions$",
+      "run": [
+        "tasks",
+        "record-completions",
+        "sample",
+        "--completions",
+        "[{}]"
+      ]
+    },
+    {
+      "auth": [
+        "token"
+      ],
+      "method": "POST",
       "name": "tasks reopen",
       "path": "/tasks/[^/]+/reopen$",
       "run": [
@@ -450,6 +465,10 @@
     [
       "tasks",
       "complete"
+    ],
+    [
+      "tasks",
+      "record-completions"
     ],
     [
       "tasks",
