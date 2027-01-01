@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/mikejhill/codapact-waymark/compare/v0.7.0...v0.8.0) (2027-01-01)
+
+
+### Features
+
+* tell agents how to ask Waymark without reading everything ([#24](https://github.com/mikejhill/codapact-waymark/issues/24)) ([3e4b9f6](https://github.com/mikejhill/codapact-waymark/commit/3e4b9f66e0453ee85ade1a5b6be19ba24c5f37ee))
+
 ## [0.7.0](https://github.com/mikejhill/codapact-waymark/compare/v0.6.1...v0.7.0) (2027-01-01)
 
 
