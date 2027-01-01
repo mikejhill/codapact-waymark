@@ -50,6 +50,8 @@ uvx codapact-waymark tasks list --all -o jsonl
 uvx codapact-waymark tasks edit TASK_ID --due 'friday 9am' --clear-deadline
 uvx codapact-waymark tasks complete TASK_ID
 uvx codapact-waymark --save photo.png files get ATTACHMENT_ID
+uvx codapact-waymark files add --file photo.png
+uvx codapact-waymark comments add --task-id TASK_ID --attachment-ids FILE_ID
 uvx codapact-waymark --read-only projects list -o table
 uvx codapact-waymark describe --brief   # every command, for scripts and agents
 ```

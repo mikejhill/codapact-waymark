@@ -1,22 +1,22 @@
 {
-  "config_sha256": "aa47e65c08119921c2b409351d0606289889a8cd3d315c09ca81bc51e0dcb66b",
+  "config_sha256": "38bb33d4d4d1ca24357a87065813365f19155bc0139a256581c6723e618146c3",
   "files": {
-    "README.md": "011368071795115f96d1c77713f499c51828a1b7b81e0790ab29b9dda9763d0b",
+    "README.md": "a046357fd76854729549edaa00cadc3da25118ffa2115068ecc98cc6367b98d5",
     "pyproject.toml": "1ca9254a5ce58d93dd65bf3299ffd8074bb060783fc1b46db708d8592e01d93c",
     "src/codapact_waymark/__init__.py": "428f1897ce2299d3575c699e990f914e754086e3072572d712c5e8330eb2307c",
     "src/codapact_waymark/__main__.py": "c66f72e21443a96f151e35aebc1c0711090aaf3eff12540bb4e3f67c2f06bc1c",
     "src/codapact_waymark/_model.json": "fb73ad99eabda025d14dd5fa73c9e715be5eed993d2430c811b9777efe38c633",
-    "src/codapact_waymark/cli.py": "2f25a6402140fd1bc1c9474c070f39a94b6bb1b6c033894ce441ca511f0bd55c",
+    "src/codapact_waymark/cli.py": "cd6eb795e9dc140ea54330857661f43da213be839753f7156af134d30a0cab78",
     "src/codapact_waymark/client.py": "a9841e192b3df5be6597c1ad7a56a2ade7120d5a9ff1d2a3931a3767e7230379",
+    "src/codapact_waymark/files.py": "a3dff595412da895f65cb89f6950f9b57624c787f82f3cf23110e2cfd547b22b",
     "src/codapact_waymark/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "src/codapact_waymark/saving.py": "d4ca16021ecd08117a2d2693ddb561674ba12b40f6fec4d68e884eab1c89b861",
     "src/codapact_waymark/skill/SKILL.md": "816a4eb6805463f267a8c39140c81a1de919ec71d87bfd0398a5fe6a7e20f576",
     "src/codapact_waymark/tips.py": "3f4064e994638f6ca80fc42cfd6c46f6647a6175fa0b99364ce6aa2d48e2ef87",
     "src/codapact_waymark/types.py": "63a7bc93f781cc0f00c05b8b31042f3a47c01bae68cb1385f1bed13eedfa2e79",
     "tests/e2e.json": "7bd3413eeade232c921815bde33ac06ed311cfaf1d757ad5e8a2c1be3dc8f97b",
     "tests/test_e2e.py": "b530d1e92b4306905a79e9fa4fd430d365ac517b67362e0f68303bbd707ae8c8"
   },
-  "generated_at": "2027-01-01T17:40:56Z",
+  "generated_at": "2027-01-01T17:43:25Z",
   "generator": "codapact/0.27.1",
   "source": {
     "location": "openapi.json",
