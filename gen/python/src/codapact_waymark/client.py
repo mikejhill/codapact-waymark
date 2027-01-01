@@ -44,9 +44,9 @@ class _CommentsResource:
         """Iterate every item across pages of ``list``."""
         return cast("Iterator[_t.Comment]", self._runtime.paginate('list_comments', call_args({'task_id': task_id, 'project_id': project_id, 'limit': limit, 'cursor': cursor}), max_items=max_items))
 
-    def add(self, *, body: str, task_id: str | Unset = UNSET, project_id: str | Unset = UNSET) -> _t.Comment:
-        """Add a comment to a task or a project"""
-        return cast('_t.Comment', self._runtime.call('add_comment', call_args({}, {'body': {'task_id': task_id, 'project_id': project_id, 'body': body}}, required=frozenset({'body'}))))
+    def add(self, *, task_id: str | Unset = UNSET, project_id: str | Unset = UNSET, body: str | Unset = UNSET, attachment_ids: builtins.list[str] | Unset = UNSET) -> _t.Comment:
+        """Add a comment, with or without files, to a task or a project"""
+        return cast('_t.Comment', self._runtime.call('add_comment', call_args({}, {'body': {'task_id': task_id, 'project_id': project_id, 'body': body, 'attachment_ids': attachment_ids}})))
 
     def delete(self, *, id: str) -> None:
         """Move a comment to the trash, where it stays for 30 days"""
@@ -61,6 +61,10 @@ class _FilesResource:
 
     def __init__(self, runtime: RuntimeClient) -> None:
         self._runtime = runtime
+
+    def add(self, *, file: str | bytes | PathLike[str]) -> _t.Attachment:
+        """Add a file; then attach it with its id to a new comment, or it is removed after a day"""
+        return cast('_t.Attachment', self._runtime.call('add_file', call_args({}, {'body': {'file': file}}, required=frozenset({'body'}))))
 
     def get(self, *, id: str) -> str | bytes | PathLike[str]:
         """Get a file attached to a comment, such as an image"""
