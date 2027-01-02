@@ -94,7 +94,7 @@ jobs:
           uv run codapact-waymark doctor
       - name: Add, find, and complete a task
         run: |
-          id=$(uv run codapact-waymark --query id -o raw tasks add --line 'Pay rent today p1')
+          id=$(uv run codapact-waymark --extract id -o raw tasks add --line 'Pay rent today p1')
           uv run codapact-waymark tasks list --query 'today & p1' | jq -e --arg id "$id" '.items[0].id == $id'
           uv run codapact-waymark tasks edit "$id" --clear-due | jq -e '.due == null'
           uv run codapact-waymark tasks complete "$id" | jq -e '.completed_at != null'

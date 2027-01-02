@@ -57,16 +57,16 @@ wheels = [
 
 [[package]]
 name = "codapact"
-version = "0.27.1"
+version = "0.30.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "graphql-core" },
     { name = "pyyaml" },
     { name = "truststore" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/72/00/1bdd2ef65035a2d17e022660b7bce70e8aeb46e95289a22f953580cd3bcb/codapact-0.27.1.tar.gz", hash = "sha256:1e19ce6de10280aa982bce65ecd2a74f3040240ef2f6ce4f89e711b111652c7c", size = 874635, upload-time = "2027-01-01T02:32:33.192Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/20/9c/335c6f969af20ac20108c4bc2af8517a69f4889b4205b00a3ac99db872cb/codapact-0.30.0.tar.gz", hash = "sha256:e6e574bcd2ea6651481c606cd906c9d9c9c12652e653b2993281cda729a3ebd2", size = 897405, upload-time = "2027-01-01T22:38:16.631Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f0/8c/b74f27ee0cf341309a0e6e499d870e8457f0a05d0afd691c3dab7c767909/codapact-0.27.1-py3-none-any.whl", hash = "sha256:61c13b6ecaeea1c9e010d0084d71669c106e162aa230409822fa03797d8e9d36", size = 351850, upload-time = "2027-01-01T02:32:31.807Z" },
+    { url = "https://files.pythonhosted.org/packages/b8/25/3b2ede97b20257ffcfdf8ace6d722ec18a0e523f577e03552cfa51bba44c/codapact-0.30.0-py3-none-any.whl", hash = "sha256:8de681150ffd3629b38332ce7cc4a59c5814ebf12f4906d1e1dfa13be6e06fa3", size = 360883, upload-time = "2027-01-01T22:38:15.12Z" },
 ]
 
 [package.optional-dependencies]
@@ -89,11 +89,11 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "codapact", extras = ["keyring"], specifier = ">=0.27.1,<0.28" }]
+requires-dist = [{ name = "codapact", extras = ["keyring"], specifier = ">=0.30.0,<0.31" }]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "codapact", extras = ["keyring"], specifier = "==0.27.1" },
+    { name = "codapact", extras = ["keyring"], specifier = "==0.30.0" },
     { name = "pytest", specifier = ">=8" },
 ]
 
