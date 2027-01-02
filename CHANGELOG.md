@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.14.0](https://github.com/mikejhill/codapact-waymark/compare/v0.13.0...v0.14.0) (2027-01-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* build on Codapact 0.30.0 ([#37](https://github.com/mikejhill/codapact-waymark/issues/37))
+
+### Features
+
+* build on Codapact 0.30.0 ([#37](https://github.com/mikejhill/codapact-waymark/issues/37)) ([11eaaf4](https://github.com/mikejhill/codapact-waymark/commit/11eaaf4d74a83e7ac0587e31fe2266f6d2eb0a0c))
+
 ## [0.13.0](https://github.com/mikejhill/codapact-waymark/compare/v0.12.0...v0.13.0) (2027-01-01)
 
 
