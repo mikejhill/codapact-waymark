@@ -36,7 +36,7 @@ readme:
     - "tasks list --all -o jsonl"
     - "tasks edit TASK_ID --due 'friday 9am' --clear-deadline"
     - "tasks complete TASK_ID"
-    - "--save photo.png files get ATTACHMENT_ID"
+    - "files get ATTACHMENT_ID --save photo.png"
     - "files add --file photo.png"
     - "comments add --task-id TASK_ID --attachment-ids FILE_ID"
     - "--read-only projects list -o table"

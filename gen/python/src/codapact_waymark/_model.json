@@ -6,7 +6,7 @@
     }
   ],
   "docs": "Work with your tasks from scripts and other apps. Make a token in Waymark under Integrations.",
-  "model_version": 4,
+  "model_version": 5,
   "name": "Waymark API",
   "operations": [
     {

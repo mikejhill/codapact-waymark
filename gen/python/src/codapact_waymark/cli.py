@@ -191,8 +191,6 @@ def build_parser() -> argparse.ArgumentParser:
     """Build the argument parser."""
     common = argparse.ArgumentParser(add_help=False)
     RUNTIME.add_global_options(common, hidden=True)
-    common_query = argparse.ArgumentParser(add_help=False)
-    RUNTIME.add_global_options(common_query, hidden=True, shadow=('query',))
     parser = RUNTIME.parser(
         description='Work with your tasks from scripts and other apps. Make a token in Waymark\nunder Integrations.',
         epilog="credentials:\n  token: set WAYMARK_TOKEN, WAYMARK_TOKEN_COMMAND, or run 'codapact-waymark auth login'",
@@ -209,8 +207,8 @@ def build_parser() -> argparse.ArgumentParser:
     RUNTIME.add_paging_options(c)
     c.set_defaults(handler=_run_comments__list, flags={'task_id': '--task-id', 'project_id': '--project-id', 'limit': '--limit', 'cursor': '--cursor'}, meta={'read_only': True, 'destructive': False, 'paginated': True, 'deprecated': False, 'operation': 'list_comments'})
     c = g_comments_commands.add_parser('add', parents=[common], help='Add a comment, with or without files, to a task or a project', description='Needs a token with the scope `tasks:write`.', usage='%(prog)s [options]', epilog=RUNTIME.command_epilog(['codapact-waymark comments add --task-id TASK_ID', 'codapact-waymark comments add --task-id TASK_ID --dry-run']), formatter_class=RAW)
-    c.add_argument('--task-id', dest='p_task_id', metavar='TASK_ID', help='The task to comment on. Send this or `projectId`')
-    c.add_argument('--project-id', dest='p_project_id', metavar='PROJECT_ID', help='The project to comment on. Send this or `taskId`')
+    c.add_argument('--task-id', dest='p_task_id', metavar='TASK_ID', help='The task to comment on. Send this or `projectId` (--project-id)')
+    c.add_argument('--project-id', dest='p_project_id', metavar='PROJECT_ID', help='The project to comment on. Send this or `taskId` (--task-id)')
     c.add_argument('--body', dest='p_body', metavar='BODY', help='The text, in Markdown. Only a comment with files can do without')
     c.add_argument('--attachment-ids', dest='p_attachment_ids', action="append", metavar='ATTACHMENT_IDS', help='The `id` of each file to attach, as `addFile` gave it or as another comment lists it')
     c.set_defaults(handler=_run_comments__add, flags={'body.task_id': '--task-id', 'body.project_id': '--project-id', 'body.body': '--body', 'body.attachment_ids': '--attachment-ids'}, meta={'read_only': False, 'destructive': False, 'paginated': False, 'deprecated': False, 'operation': 'add_comment', 'requires_one_of': [['--task-id', '--project-id', '--body', '--attachment-ids']]})
@@ -229,7 +227,7 @@ def build_parser() -> argparse.ArgumentParser:
     c = g_files_commands.add_parser('add', parents=[common], help='Add a file; then attach it with its id to a new comment, or it is removed after a day', description='Needs a token with the scope `tasks:write`.', usage='%(prog)s --file FILE [options]', epilog=RUNTIME.command_epilog(['codapact-waymark files add --file FILE', 'codapact-waymark files add --file FILE --dry-run']), formatter_class=RAW)
     c.add_argument('--file', dest='p_file', type=binary_value, metavar='FILE', required=True, help='The file, with its name, up to 25 MB')
     c.set_defaults(handler=_run_files__add, flags={'body.file': '--file'}, meta={'read_only': False, 'destructive': False, 'paginated': False, 'deprecated': False, 'operation': 'add_file'})
-    c = g_files_commands.add_parser('get', parents=[common], help='Get a file attached to a comment, such as an image', description='Needs a token with the scope `tasks:read`.', usage='%(prog)s ID [options]', epilog=RUNTIME.command_epilog(['codapact-waymark files get ID']), formatter_class=RAW)
+    c = g_files_commands.add_parser('get', parents=[common], help='Get a file attached to a comment, such as an image', description='Needs a token with the scope `tasks:read`.', usage='%(prog)s ID [options]', epilog=RUNTIME.command_epilog(['codapact-waymark files get ID'], returns_file=True), formatter_class=RAW)
     c.add_argument('p_id', metavar='ID', nargs='?', default=argparse.SUPPRESS)
     c.add_argument('--id', dest='p_id', default=argparse.SUPPRESS, metavar='ID', help='same as ID')
     c.set_defaults(handler=_run_files__get, flags={'id': '--id'}, meta={'read_only': True, 'destructive': False, 'paginated': False, 'deprecated': False, 'operation': 'get_file'})
@@ -304,7 +302,7 @@ def build_parser() -> argparse.ArgumentParser:
     c.set_defaults(handler=_run_sections__edit, flags={'id': '--id', 'body.name': '--name'}, meta={'read_only': False, 'destructive': False, 'paginated': False, 'deprecated': False, 'operation': 'edit_section'})
     g_tasks = commands.add_parser('tasks', help='add, complete, delete, … (8 commands)', description="Run 'codapact-waymark tasks COMMAND --help' for a command's options and examples.")
     g_tasks_commands = g_tasks.add_subparsers(dest="g_tasks", metavar="COMMAND", required=True)
-    c = g_tasks_commands.add_parser('list', parents=[common_query], help='List tasks, oldest first', description='Needs a token with the scope `tasks:read`.', usage='%(prog)s [options]', epilog=RUNTIME.command_epilog(['codapact-waymark tasks list', 'codapact-waymark tasks list --all --max-items 100 -o jsonl'], ('query',)), formatter_class=RAW)
+    c = g_tasks_commands.add_parser('list', parents=[common], help='List tasks, oldest first', description='Needs a token with the scope `tasks:read`.', usage='%(prog)s [options]', epilog=RUNTIME.command_epilog(['codapact-waymark tasks list', 'codapact-waymark tasks list --all --max-items 100 -o jsonl']), formatter_class=RAW)
     c.add_argument('--query', dest='p_query', metavar='QUERY', help='A query as in the app, such as `(today | overdue) & #Home & !@errand`. Combine with `&`, `|`, `!`, and brackets. Dates: `today`, `overdue`, `no date`, `recurring`, `date: friday`, `date before: 2027-03-01`, `date after: yesterday` (both leave out the day itself), `deadline before: 2027-03-01`, `no deadline`, `created after: yesterday`; `next 7 days` is today and the 6 days after it, and what is overdue. Places: `#Project`, `##Project` with the projects inside it, `/Section`. Labels: `@label`, `no labels`. Names may hold `*` for any text. Priority: `p1` is the most urgent, to `p4` for none. People: `+Name`, `+me`, `unassigned`. Text: `search: word` looks in titles, descriptions, and comments, not in the names of projects or sections. Others: `subtask`, `focus`')
     c.add_argument('--project-id', dest='p_project_id', metavar='PROJECT_ID', help='Only what is in this project')
     c.add_argument('--section-id', dest='p_section_id', metavar='SECTION_ID', help='Only what is in this section')
@@ -312,7 +310,7 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument('--limit', dest='p_limit', type=integer, metavar='LIMIT', help='The most to send in one page (default: 100)')
     c.add_argument('--cursor', dest='p_cursor', metavar='CURSOR', help='Where the page before said the next one starts')
     RUNTIME.add_paging_options(c)
-    c.set_defaults(handler=_run_tasks__list, flags={'query': '--query', 'project_id': '--project-id', 'section_id': '--section-id', 'status': '--status', 'limit': '--limit', 'cursor': '--cursor'}, meta={'read_only': True, 'destructive': False, 'paginated': True, 'deprecated': False, 'operation': 'list_tasks', 'shadows': ['query']})
+    c.set_defaults(handler=_run_tasks__list, flags={'query': '--query', 'project_id': '--project-id', 'section_id': '--section-id', 'status': '--status', 'limit': '--limit', 'cursor': '--cursor'}, meta={'read_only': True, 'destructive': False, 'paginated': True, 'deprecated': False, 'operation': 'list_tasks'})
     c = g_tasks_commands.add_parser('add', parents=[common], help='Add a task from a task line, or from fields', description='Needs a token with the scope `tasks:write`.', usage='%(prog)s [options]', epilog=RUNTIME.command_epilog(['codapact-waymark tasks add --line LINE', 'codapact-waymark tasks add --line LINE --dry-run']), formatter_class=RAW)
     c.add_argument('--line', dest='p_line', metavar='LINE', help='A task line, such as `Pay rent every 1st #Home @bills p1`. Send this or `title`')
     c.add_argument('--title', dest='p_title', metavar='TITLE', help='A title taken as it is. Send this or `line`')
